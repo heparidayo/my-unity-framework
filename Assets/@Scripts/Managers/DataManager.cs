@@ -15,6 +15,8 @@ public interface IDataLoader<Key, Value> : IValidate
 
 public class DataManager : Singleton<DataManager>
 {
+    // 검증이 필요한 로더들
+    // 로더 : JSON 데이터를 메모리로 로드하는 역할을 하는 클래스
     private HashSet<IValidate> _loaders = new HashSet<IValidate>();
 
     public Dictionary<int, ItemData> ItemDict { get; private set; } = new Dictionary<int, ItemData>();
