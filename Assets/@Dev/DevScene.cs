@@ -14,14 +14,9 @@ public class DevScene : BaseSecne
 
         SceneType = Define.EScene.DevScene;
 
-        // TODO
-        // GameObject playerPrefab = ResourceManager.Instance.Get<GameObject>("Player");
+        ResourceManager.Instance.LoadAll(); // 모든 리소스 메모리로 로드
 
-        ResourceManager.Instance.Instantiate("Player");
-
-        // 리소스 매니저로 로드가 완료되었으면, 이런식으로 사용 가능
-        foreach (var item in DataManager.Instance.ItemDict.Values)
-            Debug.Log($"Item TemplateID: {item.TemplateID}, NameTextID: {item.NameTextID}");
-
+        // UI
+        UIManager.Instance.ShowSceneUI<UI_DevScene>();
     }
 }
