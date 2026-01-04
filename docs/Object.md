@@ -12,25 +12,25 @@ Factory 패턴 기반 게임 오브젝트 관리 시스템입니다.
 
 ```
 ObjectBase (모든 게임 오브젝트의 베이스)
-└── Creature (생명체)
-    ├── Player
-    ├── Monster
-    └── Npc
++-- Creature (생명체)
+    +-- Player
+    +-- Monster
+    +-- Npc
 ```
 
 ### 관리 구조
 
 ```
 @Players (Root)
-└── Player
++-- Player
 
 @Monsters (Root)
-├── Monster
-├── Monster
-└── ...
++-- Monster
++-- Monster
++-- ...
 
 @Npcs (Root)
-└── Npc
++-- Npc
 ```
 
 ---
@@ -39,19 +39,19 @@ ObjectBase (모든 게임 오브젝트의 베이스)
 
 모든 게임 오브젝트의 베이스 클래스입니다.
 
-> `Assets/@Scripts/Controllers/ObjectBase.cs`
+> Assets/@Scripts/Controllers/ObjectBase.cs
 
 ### 속성
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `Pooling` | `bool` | 풀링 사용 여부 |
+| Pooling | bool | 풀링 사용 여부 |
 
 ### 메서드
 
 | 메서드 | 설명 |
 |--------|------|
-| `Init()` | 초기화 (Awake 및 풀에서 꺼낼 때 호출) |
+| Init() | 초기화 (Awake 및 풀에서 꺼낼 때 호출) |
 
 ```csharp
 public class ObjectBase : MonoBehaviour
@@ -76,24 +76,24 @@ public class ObjectBase : MonoBehaviour
 
 게임 오브젝트 생성/관리를 담당하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/ObjectManager.cs`
+> Assets/@Scripts/Managers/ObjectManager.cs
 
 ### 속성 (Root Transforms)
 
 | 속성 | 설명 |
 |------|------|
-| `PlayerRoot` | `@Players` Transform |
-| `MonsterRoot` | `@Monsters` Transform |
-| `NpcRoot` | `@Npcs` Transform |
+| PlayerRoot | @Players Transform |
+| MonsterRoot | @Monsters Transform |
+| NpcRoot | @Npcs Transform |
 
 ### Spawn 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `SpawnPlayer(prefab, pooling)` | `Player` | 플레이어 생성 |
-| `SpawnMonster(prefab, pooling)` | `Monster` | 몬스터 생성 |
-| `SpawnNpc(prefab, pooling)` | `Npc` | NPC 생성 |
-| `Despawn(ObjectBase)` | `void` | 오브젝트 제거/반환 |
+| SpawnPlayer(prefab, pooling) | Player | 플레이어 생성 |
+| SpawnMonster(prefab, pooling) | Monster | 몬스터 생성 |
+| SpawnNpc(prefab, pooling) | Npc | NPC 생성 |
+| Despawn(ObjectBase) | void | 오브젝트 제거/반환 |
 
 ---
 
@@ -191,7 +191,7 @@ public class ObjectManager : Singleton<ObjectManager>
 
 ### 3. 프리팹 생성
 
-- `Resources/Prefabs/Projectile.prefab` 생성
+- Resources/Prefabs/Projectile.prefab 생성
 
 ---
 
@@ -199,14 +199,15 @@ public class ObjectManager : Singleton<ObjectManager>
 
 ```
 Hierarchy
-├── @Players
-│   └── Player
-├── @Monsters
-│   ├── Goblin
-│   ├── Goblin
-│   └── Orc
-├── @Npcs
-│   └── Merchant
-└── @Projectiles
-    ├── Arrow
-    └── Fireball
++-- @Players
+|   +-- Player
++-- @Monsters
+|   +-- Goblin
+|   +-- Goblin
+|   +-- Orc
++-- @Npcs
+|   +-- Merchant
++-- @Projectiles
+    +-- Arrow
+    +-- Fireball
+```

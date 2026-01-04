@@ -31,22 +31,22 @@ Unity Inspector -> ScriptableObject -> DataManager
 
 게임 데이터를 관리하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/DataManager.cs`
+> Assets/@Scripts/Managers/DataManager.cs
 
 ### 속성
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `GameConfig` | `GameConfig` | 게임 설정 |
-| `LocalizationConfig` | `LocalizationConfig` | 다국어 설정 |
-| `ItemDict` | `Dictionary<int, ItemData>` | 아이템 데이터 |
-| `TextDict` | `Dictionary<string, TextData>` | 텍스트 데이터 |
+| GameConfig | GameConfig | 게임 설정 |
+| LocalizationConfig | LocalizationConfig | 다국어 설정 |
+| ItemDict | Dictionary | 아이템 데이터 |
+| TextDict | Dictionary | 텍스트 데이터 |
 
 ### 메서드
 
 | 메서드 | 설명 |
 |--------|------|
-| `LoadData()` | 모든 데이터 로드 및 검증 |
+| LoadData() | 모든 데이터 로드 및 검증 |
 
 ### 사용 예시
 
@@ -70,7 +70,7 @@ int initialGold = DataManager.Instance.GameConfig.InitialGold;
 
 게임 초기값을 설정하는 ScriptableObject입니다.
 
-> `Assets/@Scripts/Config/GameConfig.cs`
+> Assets/@Scripts/Config/GameConfig.cs
 
 ```csharp
 [CreateAssetMenu(fileName = "GameConfig", menuName = "Config/GameConfig")]
@@ -94,14 +94,14 @@ public class GameConfig : ScriptableObject
 #### 생성 방법
 
 1. Project 창에서 우클릭
-2. `Create > Config > GameConfig`
+2. Create > Config > GameConfig
 3. Inspector에서 값 설정
 
 ### LocalizationConfig
 
 언어별 폰트를 설정하는 ScriptableObject입니다.
 
-> `Assets/@Scripts/Config/LocalizationConfig.cs`
+> Assets/@Scripts/Config/LocalizationConfig.cs
 
 ```csharp
 [CreateAssetMenu(fileName = "LocalizationConfig", menuName = "Config/LocalizationConfig")]
@@ -129,7 +129,7 @@ public interface IValidate
 }
 ```
 
-#### IDataLoader<Key, Value>
+#### IDataLoader
 
 ```csharp
 public interface IDataLoader<Key, Value> : IValidate
@@ -142,11 +142,11 @@ public interface IDataLoader<Key, Value> : IValidate
 
 CSV 파일을 JSON으로 변환하는 에디터 도구입니다.
 
-> `Assets/@Scripts/Editor/DataTransformer.cs`
+> Assets/@Scripts/Editor/DataTransformer.cs
 
 | 기능 | 단축키 | 메뉴 |
 |------|--------|------|
-| CSV -> JSON 변환 | `Ctrl+Shift+K` | `Tools > ParseExcel` |
+| CSV -> JSON 변환 | Ctrl+Shift+K | Tools > ParseExcel |
 
 ---
 
@@ -154,7 +154,7 @@ CSV 파일을 JSON으로 변환하는 에디터 도구입니다.
 
 ### 1. 데이터 클래스 정의
 
-> `Assets/@Scripts/Data/MonsterData.cs`
+> Assets/@Scripts/Data/MonsterData.cs
 
 ```csharp
 [Serializable]
@@ -208,7 +208,7 @@ public void LoadData()
 
 ### 3. CSV 파일 생성
 
-> `Assets/@ExcelData/MonsterData.csv`
+> Assets/@ExcelData/MonsterData.csv
 
 ```csv
 TemplateID,Name,HP,Attack
@@ -218,7 +218,7 @@ TemplateID,Name,HP,Attack
 
 ### 4. 변환 실행
 
-`Tools > ParseExcel` (Ctrl+Shift+K)
+Tools > ParseExcel (Ctrl+Shift+K)
 
 ---
 
@@ -226,20 +226,21 @@ TemplateID,Name,HP,Attack
 
 ```
 Assets/
-├── @ExcelData/
-│   ├── ItemData.csv
-│   └── TextData.csv
-├── @Scripts/
-│   ├── Config/
-│   │   ├── GameConfig.cs
-│   │   └── LocalizationConfig.cs
-│   └── Data/
-│       ├── ItemData.cs
-│       └── TextData.cs
-└── Resources/
-    ├── Config/
-    │   ├── GameConfig.asset
-    │   └── LocalizationConfig.asset
-    └── Data/JsonData/
-        ├── ItemData.json
-        └── TextData.json
++-- @ExcelData/
+|   +-- ItemData.csv
+|   +-- TextData.csv
++-- @Scripts/
+|   +-- Config/
+|   |   +-- GameConfig.cs
+|   |   +-- LocalizationConfig.cs
+|   +-- Data/
+|       +-- ItemData.cs
+|       +-- TextData.cs
++-- Resources/
+    +-- Config/
+    |   +-- GameConfig.asset
+    |   +-- LocalizationConfig.asset
+    +-- Data/JsonData/
+        +-- ItemData.json
+        +-- TextData.json
+```

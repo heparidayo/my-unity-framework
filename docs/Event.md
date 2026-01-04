@@ -23,22 +23,22 @@ GameManager.Gold 변경  ->  EventManager  ->  UI_GoldText 갱신
 
 이벤트를 관리하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/EventManager.cs`
+> Assets/@Scripts/Managers/EventManager.cs
 
 ### 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `AddEvent(EEventType, Action)` | `void` | 이벤트 구독 |
-| `RemoveEvent(EEventType, Action)` | `void` | 이벤트 구독 해제 |
-| `TriggerEvent(EEventType)` | `void` | 이벤트 발행 |
-| `Clear()` | `void` | 모든 이벤트 정리 |
+| AddEvent(EEventType, Action) | void | 이벤트 구독 |
+| RemoveEvent(EEventType, Action) | void | 이벤트 구독 해제 |
+| TriggerEvent(EEventType) | void | 이벤트 발행 |
+| Clear() | void | 모든 이벤트 정리 |
 
 ---
 
 ## 이벤트 타입 정의
 
-> `Assets/@Scripts/Utils/Define.cs`
+> Assets/@Scripts/Utils/Define.cs
 
 ```csharp
 public enum EEventType
@@ -173,7 +173,7 @@ EventManager.Instance.Clear();
 
 | 이벤트 | 발행자 | 구독자 |
 |--------|--------|--------|
-| `GoldChanged` | GameManager | UI_Gold, UI_Shop |
-| `LanguageChanged` | LocalizationManager | 모든 UI 텍스트 |
-| `PlayerDead` | Player | UI_GameOver, SoundManager |
-| `StageCleared` | StageManager | UI_Result, SaveManager |
+| GoldChanged | GameManager | UI_Gold, UI_Shop |
+| LanguageChanged | LocalizationManager | 모든 UI 텍스트 |
+| PlayerDead | Player | UI_GameOver, SoundManager |
+| StageCleared | StageManager | UI_Result, SaveManager |

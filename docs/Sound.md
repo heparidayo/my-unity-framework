@@ -12,15 +12,15 @@
 
 | 타입 | 설명 | 특징 |
 |------|------|------|
-| `Bgm` | 배경 음악 | Loop, 1개만 재생 |
-| `Effect` | 효과음 | 단발성, 중첩 가능 |
+| Bgm | 배경 음악 | Loop, 1개만 재생 |
+| Effect | 효과음 | 단발성, 중첩 가능 |
 
 ### 구조
 
 ```
 @SoundRoot
-├── Bgm (AudioSource)
-└── Effect (AudioSource)
++-- Bgm (AudioSource)
++-- Effect (AudioSource)
 ```
 
 ---
@@ -29,34 +29,34 @@
 
 사운드를 관리하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/SoundManager.cs`
+> Assets/@Scripts/Managers/SoundManager.cs
 
 ### 2D 사운드 메서드
 
 | 메서드 | 설명 |
 |--------|------|
-| `Play2D(ESound type, string key, float pitch)` | 키로 2D 사운드 재생 |
-| `Play2D(ESound type, AudioClip clip, float pitch)` | 클립으로 2D 사운드 재생 |
-| `Stop(ESound type)` | 특정 타입 사운드 정지 |
+| Play2D(ESound type, string key, float pitch) | 키로 2D 사운드 재생 |
+| Play2D(ESound type, AudioClip clip, float pitch) | 클립으로 2D 사운드 재생 |
+| Stop(ESound type) | 특정 타입 사운드 정지 |
 
 ### 3D 사운드 메서드
 
 | 메서드 | 설명 |
 |--------|------|
-| `Play3D(string key, GameObject obj, ...)` | 키로 3D 사운드 재생 |
-| `Play3D(AudioClip clip, GameObject obj, ...)` | 클립으로 3D 사운드 재생 |
+| Play3D(string key, GameObject obj, ...) | 키로 3D 사운드 재생 |
+| Play3D(AudioClip clip, GameObject obj, ...) | 클립으로 3D 사운드 재생 |
 
 ### 기타 메서드
 
 | 메서드 | 설명 |
 |--------|------|
-| `Clear()` | 모든 사운드 정지 및 캐시 정리 |
+| Clear() | 모든 사운드 정지 및 캐시 정리 |
 
 ---
 
 ## 사운드 타입 정의
 
-> `Assets/@Scripts/Utils/Define.cs`
+> Assets/@Scripts/Utils/Define.cs
 
 ```csharp
 public enum ESound
@@ -116,14 +116,14 @@ SoundManager.Instance.Play3D(
 
 ```
 Assets/Resources/
-└── Sounds/
-    ├── Bgm/
-    │   ├── BgmMain.mp3
-    │   └── BgmBattle.mp3
-    └── Sfx/
-        ├── SfxClick.wav
-        ├── SfxHit.wav
-        └── SfxExplosion.wav
++-- Sounds/
+    +-- Bgm/
+    |   +-- BgmMain.mp3
+    |   +-- BgmBattle.mp3
+    +-- Sfx/
+        +-- SfxClick.wav
+        +-- SfxHit.wav
+        +-- SfxExplosion.wav
 ```
 
 ---
@@ -134,10 +134,10 @@ Assets/Resources/
 
 | 파라미터 | 기본값 | 설명 |
 |----------|--------|------|
-| `minDistance` | 1.0f | 최대 볼륨으로 들리는 거리 |
-| `maxDistance` | 20.0f | 소리가 들리지 않는 거리 |
-| `spatialBlend` | 1.0f | 3D 사운드 (0=2D, 1=3D) |
-| `rolloffMode` | Linear | 거리에 따른 감쇠 방식 |
+| minDistance | 1.0f | 최대 볼륨으로 들리는 거리 |
+| maxDistance | 20.0f | 소리가 들리지 않는 거리 |
+| spatialBlend | 1.0f | 3D 사운드 (0=2D, 1=3D) |
+| rolloffMode | Linear | 거리에 따른 감쇠 방식 |
 
 ---
 
@@ -175,9 +175,9 @@ void Awake()
 결과:
 ```
 @SoundRoot
-├── Bgm (AudioSource)
-├── Effect (AudioSource)
-└── Voice (AudioSource)  <- 자동 생성
++-- Bgm (AudioSource)
++-- Effect (AudioSource)
++-- Voice (AudioSource)  <- 자동 생성
 ```
 
 ---
@@ -193,3 +193,4 @@ public class LoadingScene : BaseSecne
         SoundManager.Instance.Clear();
     }
 }
+```

@@ -10,9 +10,9 @@
 
 ```
 BaseSecne (모든 씬의 베이스)
-├── LoadingScene
-├── DevScene
-└── GameScene (사용자 정의)
++-- LoadingScene
++-- DevScene
++-- GameScene (사용자 정의)
 ```
 
 ---
@@ -21,11 +21,11 @@ BaseSecne (모든 씬의 베이스)
 
 모든 씬들의 상위 클래스입니다.
 
-> `Assets/@Scripts/Scenes/BaseSecne.cs`
+> Assets/@Scripts/Scenes/BaseSecne.cs
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `SceneType` | `Define.EScene` | 현재 씬의 타입 |
+| SceneType | Define.EScene | 현재 씬의 타입 |
 
 ### 사용 예시
 
@@ -46,20 +46,20 @@ public class MyScene : BaseSecne
 
 씬 전환을 관리하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/SceneManager.cs`
+> Assets/@Scripts/Managers/SceneManager.cs
 
 ### 속성
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `CurrentScene` | `BaseSecne` | 현재 씬 인스턴스 반환 |
-| `CurrentSceneType` | `Define.EScene` | 현재 씬 타입 반환 |
+| CurrentScene | BaseSecne | 현재 씬 인스턴스 반환 |
+| CurrentSceneType | Define.EScene | 현재 씬 타입 반환 |
 
 ### 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `LoadScene(EScene)` | `void` | 다른 씬 로드 |
+| LoadScene(EScene) | void | 다른 씬 로드 |
 
 ### 사용 예시
 
@@ -108,10 +108,10 @@ public class GameScene : BaseSecne
 
 ### 3. Unity에서 씬 생성
 
-1. `File > New Scene` 으로 새 씬 생성
+1. File > New Scene 으로 새 씬 생성
 2. 빈 GameObject에 씬 스크립트 추가
-3. `File > Build Settings`에서 씬 등록
-4. 씬 파일명 = enum 이름 (예: `GameScene.unity`)
+3. File > Build Settings에서 씬 등록
+4. 씬 파일명 = enum 이름 (예: GameScene.unity)
 
 ---
 
@@ -119,13 +119,14 @@ public class GameScene : BaseSecne
 
 ```
 LoadingScene
-    │ ResourceManager.LoadAll()
-    │ DataManager.LoadData()
-    │ SceneManager.LoadScene(DevScene)
+    | ResourceManager.LoadAll()
+    | DataManager.LoadData()
+    | SceneManager.LoadScene(DevScene)
     v
 DevScene
-    │ UIManager.ShowSceneUI<UI_DevScene>()
-    │ (게임 플레이)
+    | UIManager.ShowSceneUI<UI_DevScene>()
+    | (게임 플레이)
     v
 GameScene
     ...
+```

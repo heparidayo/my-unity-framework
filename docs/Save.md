@@ -12,15 +12,15 @@ JSON 기반 게임 데이터 저장/로드 시스템입니다.
 
 ```
 GameManager (게임 상태 관리)
-└── GameData (직렬화 대상)
-    ├── Gold
-    ├── Level
-    └── ...
++-- GameData (직렬화 대상)
+    +-- Gold
+    +-- Level
+    +-- ...
 
 SaveManager (저장/로드 담당)
-├── Save() -> JSON 파일 저장
-├── Load() -> JSON 파일 로드
-└── AutoSave (코루틴)
++-- Save() -> JSON 파일 저장
++-- Load() -> JSON 파일 로드
++-- AutoSave (코루틴)
 ```
 
 ### 저장 경로
@@ -38,7 +38,7 @@ iOS: /var/mobile/Containers/Data/Application/{guid}/Documents/GameData.json
 
 저장할 게임 데이터 클래스입니다.
 
-> `Assets/@Scripts/Managers/GameManager.cs`
+> Assets/@Scripts/Managers/GameManager.cs
 
 ```csharp
 [Serializable]
@@ -57,14 +57,14 @@ public class GameData
 
 게임 상태를 관리하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/GameManager.cs`
+> Assets/@Scripts/Managers/GameManager.cs
 
 ### 속성
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `GameData` | `GameData` | 현재 게임 데이터 |
-| `Gold` | `int` | 골드 (변경 시 이벤트 발행) |
+| GameData | GameData | 현재 게임 데이터 |
+| Gold | int | 골드 (변경 시 이벤트 발행) |
 
 ```csharp
 public int Gold
@@ -84,24 +84,24 @@ public int Gold
 
 게임 데이터를 파일로 저장/로드하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/SaveManager.cs`
+> Assets/@Scripts/Managers/SaveManager.cs
 
 ### 속성
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `SavePath` | `string` | 저장 파일 경로 |
+| SavePath | string | 저장 파일 경로 |
 
 ### 메서드
 
 | 메서드 | 설명 |
 |--------|------|
-| `Save()` | 현재 GameData를 JSON으로 저장 |
-| `Load()` | JSON에서 GameData 로드 |
-| `Reset()` | 기본값으로 초기화 |
-| `Delete()` | 저장 파일 삭제 |
-| `StartAutoSave()` | 자동 저장 시작 |
-| `StopAutoSave()` | 자동 저장 중지 |
+| Save() | 현재 GameData를 JSON으로 저장 |
+| Load() | JSON에서 GameData 로드 |
+| Reset() | 기본값으로 초기화 |
+| Delete() | 저장 파일 삭제 |
+| StartAutoSave() | 자동 저장 시작 |
+| StopAutoSave() | 자동 저장 중지 |
 
 ---
 
@@ -155,7 +155,7 @@ SaveManager.Instance.Reset();
 
 ---
 
-##자동 저장
+## 자동 저장
 
 ### 설정
 
@@ -179,7 +179,7 @@ SaveManager.Instance.StopAutoSave();
 
 초기값은 GameConfig에서 관리합니다.
 
-> `Assets/@Scripts/Config/GameConfig.cs`
+> Assets/@Scripts/Config/GameConfig.cs
 
 ```csharp
 [CreateAssetMenu(fileName = "GameConfig", menuName = "Config/GameConfig")]
@@ -218,13 +218,13 @@ public void Reset()
 
 ## 에디터 도구
 
-> `Assets/@Scripts/Editor/SaveManagerEditor.cs`
+> Assets/@Scripts/Editor/SaveManagerEditor.cs
 
 ### 저장 파일 삭제
 
 | 기능 | 단축키 | 메뉴 |
 |------|--------|------|
-| 저장 파일 삭제 | `Ctrl+Shift+L` | `Tools > DeleteSaveFile` |
+| 저장 파일 삭제 | Ctrl+Shift+L | Tools > DeleteSaveFile |
 
 ```csharp
 [MenuItem("Tools/DeleteSaveFile %#L")]
@@ -278,7 +278,7 @@ public void Reset()
 
 ## 저장 파일 형식
 
-> `GameData.json`
+> GameData.json
 
 ```json
 {
@@ -316,3 +316,4 @@ void OnApplicationPause(bool pause)
     if (pause)
         SaveManager.Instance.Save();
 }
+```

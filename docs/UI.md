@@ -12,24 +12,24 @@ UI 관리 시스템입니다. Reflection 기반 자동 바인딩을 지원합니
 
 ```
 @UI_Root
-├── UI_Scene (씬당 1개)
-│   └── UI_DevScene
-└── @PopupRoot
-    ├── UI_InventoryPopup (sortingOrder: 101)
-    │   └── UI_InventoryPopup_Item (여러 개)
-    └── UI_DetailPopup (sortingOrder: 102)
++-- UI_Scene (씬당 1개)
+|   +-- UI_DevScene
++-- @PopupRoot
+    +-- UI_InventoryPopup (sortingOrder: 101)
+    |   +-- UI_InventoryPopup_Item (여러 개)
+    +-- UI_DetailPopup (sortingOrder: 102)
 ```
 
 ### 클래스 상속 구조
 
 ```
 UI_Base (최상위 베이스)
-├── UI_Scene (씬 UI)
-│   └── UI_DevScene
-├── UI_Popup (팝업 UI)
-│   ├── UI_InventoryPopup
-│   └── UI_DetailPopup
-└── UI_InventoryPopup_Item (서브 아이템)
++-- UI_Scene (씬 UI)
+|   +-- UI_DevScene
++-- UI_Popup (팝업 UI)
+|   +-- UI_InventoryPopup
+|   +-- UI_DetailPopup
++-- UI_InventoryPopup_Item (서브 아이템)
 ```
 
 ---
@@ -38,25 +38,25 @@ UI_Base (최상위 베이스)
 
 모든 UI의 최상위 베이스 클래스입니다. Reflection 기반 자동 바인딩을 제공합니다.
 
-> `Assets/@Scripts/UI/UI_Base.cs`
+> Assets/@Scripts/UI/UI_Base.cs
 
 ### Bind 메서드
 
 | 메서드 | 설명 |
 |--------|------|
-| `BindObjects(Type)` | GameObject 바인딩 |
-| `BindImages(Type)` | Image 컴포넌트 바인딩 |
-| `BindTexts(Type)` | TMP_Text 컴포넌트 바인딩 |
-| `BindButtons(Type)` | Button 컴포넌트 바인딩 |
+| BindObjects(Type) | GameObject 바인딩 |
+| BindImages(Type) | Image 컴포넌트 바인딩 |
+| BindTexts(Type) | TMP_Text 컴포넌트 바인딩 |
+| BindButtons(Type) | Button 컴포넌트 바인딩 |
 
 ### Get 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `GetObject(int)` | `GameObject` | 바인딩된 GameObject |
-| `GetImage(int)` | `Image` | 바인딩된 Image |
-| `GetText(int)` | `TMP_Text` | 바인딩된 TMP_Text |
-| `GetButton(int)` | `Button` | 바인딩된 Button |
+| GetObject(int) | GameObject | 바인딩된 GameObject |
+| GetImage(int) | Image | 바인딩된 Image |
+| GetText(int) | TMP_Text | 바인딩된 TMP_Text |
+| GetButton(int) | Button | 바인딩된 Button |
 
 ### 바인딩 원리
 
@@ -68,7 +68,7 @@ UI_Base (최상위 베이스)
 
 ### 특징
 
-- `Awake()`에서 EventSystem 자동 생성 (버튼 먹통 방지)
+- Awake()에서 EventSystem 자동 생성 (버튼 먹통 방지)
 - 비활성화된 오브젝트도 검색 가능
 
 ---
@@ -77,37 +77,37 @@ UI_Base (최상위 베이스)
 
 UI를 관리하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/UIManager.cs`
+> Assets/@Scripts/Managers/UIManager.cs
 
 ### 속성
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `Root` | `Transform` | UI 최상위 (`@UI_Root`) |
-| `PopupRoot` | `Transform` | 팝업 컨테이너 (`@PopupRoot`) |
-| `SceneUI` | `UI_Scene` | 현재 씬 UI |
+| Root | Transform | UI 최상위 (@UI_Root) |
+| PopupRoot | Transform | 팝업 컨테이너 (@PopupRoot) |
+| SceneUI | UI_Scene | 현재 씬 UI |
 
 ### Scene UI 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `ShowSceneUI<T>(name)` | `T` | Scene UI 표시 |
+| ShowSceneUI of T (name) | T | Scene UI 표시 |
 
 ### Popup UI 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `ShowPopupUI<T>(name)` | `T` | Popup UI 표시 (Stack에 추가) |
-| `GetLastPopupUI<T>()` | `T` | 최상위 팝업 반환 |
-| `ClosePopupUI()` | `void` | 최상위 팝업 닫기 |
-| `CloseAllPopupUI()` | `void` | 모든 팝업 닫기 |
+| ShowPopupUI of T (name) | T | Popup UI 표시 (Stack에 추가) |
+| GetLastPopupUI of T () | T | 최상위 팝업 반환 |
+| ClosePopupUI() | void | 최상위 팝업 닫기 |
+| CloseAllPopupUI() | void | 모든 팝업 닫기 |
 
 ### 일반 UI 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `ShowUI<T>(name)` | `T` | 일반 UI 생성 (서브 아이템용) |
-| `Clear()` | `void` | 모든 UI 정리 |
+| ShowUI of T (name) | T | 일반 UI 생성 (서브 아이템용) |
+| Clear() | void | 모든 UI 정리 |
 
 ---
 
@@ -115,7 +115,7 @@ UI를 관리하는 싱글톤 매니저입니다.
 
 씬당 1개만 존재하는 UI입니다.
 
-> `Assets/@Scripts/UI/Scene/UI_Scene.cs`
+> Assets/@Scripts/UI/Scene/UI_Scene.cs
 
 ### 사용 예시
 
@@ -155,7 +155,7 @@ public class UI_DevScene : UI_Scene
 
 Stack 기반으로 관리되는 팝업 UI입니다.
 
-> `Assets/@Scripts/UI/Popup/UI_Popup.cs`
+> Assets/@Scripts/UI/Popup/UI_Popup.cs
 
 ### 특징
 
@@ -226,23 +226,23 @@ public class UI_InventoryPopup_Item : UI_Base
 
 ### Scene UI 추가
 
-1. `UI_Scene`을 상속한 클래스 생성
+1. UI_Scene을 상속한 클래스 생성
 2. 프리팹 생성 (이름 = 클래스명)
-3. Scene에서 `ShowSceneUI<T>()` 호출
+3. Scene에서 ShowSceneUI 호출
 
 ### Popup UI 추가
 
-1. `UI_Popup`을 상속한 클래스 생성
+1. UI_Popup을 상속한 클래스 생성
 2. 프리팹 생성 (Canvas 필수, 이름 = 클래스명)
-3. `ShowPopupUI<T>()` 호출
-4. CloseButton에 `ClosePopupUI()` 연결
+3. ShowPopupUI 호출
+4. CloseButton에 ClosePopupUI() 연결
 
 ### Sub Item UI 추가
 
-1. `UI_Base`를 상속한 클래스 생성
+1. UI_Base를 상속한 클래스 생성
 2. 프리팹 생성 (이름 = 클래스명)
-3. `ShowUI<T>()`로 생성
-4. `SetParent()`로 부모 설정
+3. ShowUI로 생성
+4. SetParent()로 부모 설정
 
 ---
 
@@ -250,8 +250,8 @@ public class UI_InventoryPopup_Item : UI_Base
 
 | enum 이름 | 프리팹 내 오브젝트 이름 | 일치 여부 |
 |-----------|------------------------|----------|
-| `InfoButton` | `InfoButton` | O |
-| `InfoButton` | `infoButton` | X (대소문자 구분) |
-| `InfoButton` | `Info_Button` | X |
+| InfoButton | InfoButton | O |
+| InfoButton | infoButton | X (대소문자 구분) |
+| InfoButton | Info_Button | X |
 
 프리팹의 자식 오브젝트 이름과 enum 값이 정확히 일치해야 합니다.

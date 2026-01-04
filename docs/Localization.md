@@ -12,15 +12,15 @@
 
 ```
 LocalizationManager (언어 관리)
-├── CurrentLanguage (현재 언어)
-├── CurrentFontAsset (현재 폰트)
-└── GetLocalizedText() (번역 텍스트)
++-- CurrentLanguage (현재 언어)
++-- CurrentFontAsset (현재 폰트)
++-- GetLocalizedText() (번역 텍스트)
 
 LocalizationConfig (ScriptableObject)
-└── 언어별 폰트 설정
++-- 언어별 폰트 설정
 
 TextData (JSON)
-└── 언어별 텍스트 데이터
++-- 언어별 텍스트 데이터
 ```
 
 ### 흐름
@@ -35,26 +35,26 @@ TextData (JSON)
 
 다국어를 관리하는 싱글톤 매니저입니다.
 
-> `Assets/@Scripts/Managers/LocalizationManager.cs`
+> Assets/@Scripts/Managers/LocalizationManager.cs
 
 ### 속성
 
 | 속성 | 타입 | 설명 |
 |------|------|------|
-| `CurrentLanguage` | `ELanguage` | 현재 언어 (설정 시 이벤트 발행) |
-| `CurrentFontAsset` | `TMP_FontAsset` | 현재 언어의 폰트 |
+| CurrentLanguage | ELanguage | 현재 언어 (설정 시 이벤트 발행) |
+| CurrentFontAsset | TMP_FontAsset | 현재 언어의 폰트 |
 
 ### 메서드
 
 | 메서드 | 반환 | 설명 |
 |--------|------|------|
-| `GetLocalizedText(templateID)` | `string` | 번역된 텍스트 반환 |
+| GetLocalizedText(templateID) | string | 번역된 텍스트 반환 |
 
 ---
 
 ## 언어 타입 정의
 
-> `Assets/@Scripts/Utils/Define.cs`
+> Assets/@Scripts/Utils/Define.cs
 
 ```csharp
 public enum ELanguage
@@ -128,7 +128,7 @@ public class UI_Title : UI_Scene
 
 ### 1. CSV 파일 작성
 
-> `Assets/@ExcelData/TextData.csv`
+> Assets/@ExcelData/TextData.csv
 
 ```csv
 TemplateID,KOR,ENG
@@ -141,23 +141,11 @@ QUIT,종료,Quit
 
 ### 2. JSON 변환
 
-`Tools > ParseExcel` (Ctrl+Shift+K) 실행
-
-> `Assets/Resources/Data/JsonData/TextData.json`
-
-```json
-{
-    "texts": [
-        { "TemplateID": "HELLO", "KOR": "안녕하세요", "ENG": "Hello" },
-        { "TemplateID": "GAME_TITLE", "KOR": "나의 게임", "ENG": "My Game" },
-        ...
-    ]
-}
-```
+Tools > ParseExcel (Ctrl+Shift+K) 실행
 
 ### 3. TextData 클래스
 
-> `Assets/@Scripts/Data/TextData.cs`
+> Assets/@Scripts/Data/TextData.cs
 
 ```csharp
 [Serializable]
@@ -175,39 +163,22 @@ public class TextData
 
 언어별 폰트를 설정하는 ScriptableObject입니다.
 
-> `Assets/@Scripts/Config/LocalizationConfig.cs`
+> Assets/@Scripts/Config/LocalizationConfig.cs
 
 ### 생성 방법
 
 1. Project 창에서 우클릭
-2. `Create > Config > LocalizationConfig`
+2. Create > Config > LocalizationConfig
 3. Inspector에서 언어별 폰트 할당
-
-### 설정 예시
-
-```csharp
-[CreateAssetMenu(fileName = "LocalizationConfig", menuName = "Config/LocalizationConfig")]
-public class LocalizationConfig : ScriptableObject
-{
-    [SerializeField]
-    private List<FontAssetData> _fontAssets = new List<FontAssetData>
-    {
-        new FontAssetData { language = ELanguage.KOR, fontAsset = null },
-        new FontAssetData { language = ELanguage.ENG, fontAsset = null }
-    };
-
-    public TMP_FontAsset GetFontAsset(ELanguage language) { ... }
-}
-```
 
 ### Inspector 설정
 
 ```
 LocalizationConfig (ScriptableObject)
-└── Font Assets
-    ├── [0] KOR - NotoSansKR-Regular SDF
-    ├── [1] ENG - Roboto-Regular SDF
-    └── [2] JPN - NotoSansJP-Regular SDF
++-- Font Assets
+    +-- [0] KOR - NotoSansKR-Regular SDF
+    +-- [1] ENG - Roboto-Regular SDF
+    +-- [2] JPN - NotoSansJP-Regular SDF
 ```
 
 ---
@@ -296,3 +267,4 @@ public class UI_LanguageSelect : UI_Popup
         });
     }
 }
+```

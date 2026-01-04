@@ -1,57 +1,57 @@
 # Pool
 
-Unity ObjectPool ±â¹İ ¿ÀºêÁ§Æ® Ç®¸µ ½Ã½ºÅÛÀÔ´Ï´Ù.
+Unity ObjectPool ê¸°ë°˜ ì˜¤ë¸Œì íŠ¸ í’€ë§ ì‹œìŠ¤í…œì…ë‹ˆë‹¤.
 
-[¸ŞÀÎÀ¸·Î µ¹¾Æ°¡±â](./README.md)
+[ë©”ì¸ìœ¼ë¡œ ëŒì•„ê°€ê¸°](./README.md)
 
 ---
 
-## °³¿ä
+## ê°œìš”
 
-¿ÀºêÁ§Æ®¸¦ ¸Å¹ø »ı¼º/ÆÄ±«ÇÏÁö ¾Ê°í Àç»ç¿ëÇÏ¿© ¼º´ÉÀ» ÃÖÀûÈ­ÇÕ´Ï´Ù.
+ì˜¤ë¸Œì íŠ¸ë¥¼ ë§¤ë²ˆ ìƒì„±/íŒŒê´´í•˜ì§€ ì•Šê³  ì¬ì‚¬ìš©í•˜ì—¬ ì„±ëŠ¥ì„ ìµœì í™”í•©ë‹ˆë‹¤.
 
 ```
-Pool (ºñÈ°¼ºÈ­ »óÅÂ)          Active (È°¼ºÈ­ »óÅÂ)
+Pool (ë¹„í™œì„±í™” ìƒíƒœ)          Active (í™œì„±í™” ìƒíƒœ)
 @MonsterPool                  @Monsters
-¦§¦¡¦¡ Monster (inactive)        ¦§¦¡¦¡ Monster (active)
-¦§¦¡¦¡ Monster (inactive)   <->  ¦§¦¡¦¡ Monster (active)
-¦¦¦¡¦¡ Monster (inactive)        ¦¦¦¡¦¡ Monster (active)
-      Push (¹İÈ¯)                  Pop (´ë¿©)
++-- Monster (inactive)        +-- Monster (active)
++-- Monster (inactive)   <->  +-- Monster (active)
++-- Monster (inactive)        +-- Monster (active)
+      Push (ë°˜í™˜)                  Pop (ëŒ€ì—¬)
 ```
 
 ---
 
 ## PoolManager
 
-¿ÀºêÁ§Æ® Ç®À» °ü¸®ÇÏ´Â ½Ì±ÛÅæ ¸Å´ÏÀúÀÔ´Ï´Ù.
+ì˜¤ë¸Œì íŠ¸ í’€ì„ ê´€ë¦¬í•˜ëŠ” ì‹±ê¸€í†¤ ë§¤ë‹ˆì €ì…ë‹ˆë‹¤.
 
-> `Assets/@Scripts/Managers/PoolManager.cs`
+> Assets/@Scripts/Managers/PoolManager.cs
 
-### ¸Ş¼­µå
+### ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
+| ë©”ì„œë“œ | ë°˜í™˜ | ì„¤ëª… |
 |--------|------|------|
-| `Reserve(prefabName, count)` | `void` | ¹Ì¸® ¿ÀºêÁ§Æ® »ı¼º |
-| `Reserve(prefab, count)` | `void` | ¹Ì¸® ¿ÀºêÁ§Æ® »ı¼º |
-| `Pop(prefabName)` | `GameObject` | Ç®¿¡¼­ ¿ÀºêÁ§Æ® ´ë¿© |
-| `Pop(prefab)` | `GameObject` | Ç®¿¡¼­ ¿ÀºêÁ§Æ® ´ë¿© |
-| `Push(go)` | `bool` | Ç®¿¡ ¿ÀºêÁ§Æ® ¹İÈ¯ |
-| `Clear()` | `void` | ¸ğµç Ç® Á¤¸® |
+| Reserve(prefabName, count) | void | ë¯¸ë¦¬ ì˜¤ë¸Œì íŠ¸ ìƒì„± |
+| Reserve(prefab, count) | void | ë¯¸ë¦¬ ì˜¤ë¸Œì íŠ¸ ìƒì„± |
+| Pop(prefabName) | GameObject | í’€ì—ì„œ ì˜¤ë¸Œì íŠ¸ ëŒ€ì—¬ |
+| Pop(prefab) | GameObject | í’€ì—ì„œ ì˜¤ë¸Œì íŠ¸ ëŒ€ì—¬ |
+| Push(go) | bool | í’€ì— ì˜¤ë¸Œì íŠ¸ ë°˜í™˜ |
+| Clear() | void | ëª¨ë“  í’€ ì •ë¦¬ |
 
 ---
 
-## Pool Å¬·¡½º
+## Pool í´ë˜ìŠ¤
 
-°³º° ÇÁ¸®ÆÕÀÇ Ç®À» °ü¸®ÇÏ´Â ³»ºÎ Å¬·¡½ºÀÔ´Ï´Ù.
+ê°œë³„ í”„ë¦¬íŒ¹ì˜ í’€ì„ ê´€ë¦¬í•˜ëŠ” ë‚´ë¶€ í´ë˜ìŠ¤ì…ë‹ˆë‹¤.
 
-### Äİ¹é ÇÔ¼ö
+### ì½œë°± í•¨ìˆ˜
 
-| Äİ¹é | ¼³¸í |
+| ì½œë°± | ì„¤ëª… |
 |------|------|
-| `OnCreate()` | »õ ¿ÀºêÁ§Æ® »ı¼º ½Ã |
-| `OnGet()` | Ç®¿¡¼­ ²¨³¾ ¶§ (È°¼ºÈ­) |
-| `OnRelease()` | Ç®¿¡ ¹İÈ¯ÇÒ ¶§ (ºñÈ°¼ºÈ­) |
-| `OnDestroy()` | ¿ÀºêÁ§Æ® ÆÄ±« ½Ã |
+| OnCreate() | ìƒˆ ì˜¤ë¸Œì íŠ¸ ìƒì„± ì‹œ |
+| OnGet() | í’€ì—ì„œ êº¼ë‚¼ ë•Œ (í™œì„±í™”) |
+| OnRelease() | í’€ì— ë°˜í™˜í•  ë•Œ (ë¹„í™œì„±í™”) |
+| OnDestroy() | ì˜¤ë¸Œì íŠ¸ íŒŒê´´ ì‹œ |
 
 ```csharp
 private GameObject OnCreate()
@@ -69,43 +69,43 @@ private void OnGet(GameObject go)
 
 private void OnRelease(GameObject go)
 {
-    go.transform.SetParent(Root);  // @{prefab}Pool ÇÏÀ§·Î ÀÌµ¿
+    go.transform.SetParent(Root);  // @{prefab}Pool í•˜ìœ„ë¡œ ì´ë™
     go.SetActive(false);
 }
 ```
 
 ---
 
-## »ç¿ë ¿¹½Ã
+## ì‚¬ìš© ì˜ˆì‹œ
 
-### ±âº» »ç¿ë
+### ê¸°ë³¸ ì‚¬ìš©
 
 ```csharp
-// 1. ¹Ì¸® ¿¹¾à (¼±ÅÃ»çÇ×, ¼º´É ÃÖÀûÈ­)
+// 1. ë¯¸ë¦¬ ì˜ˆì•½ (ì„ íƒì‚¬í•­, ì„±ëŠ¥ ìµœì í™”)
 PoolManager.Instance.Reserve("Monster", 10);
 
-// 2. Ç®¿¡¼­ ²¨³»±â
+// 2. í’€ì—ì„œ êº¼ë‚´ê¸°
 GameObject monster = PoolManager.Instance.Pop("Monster");
 
-// 3. Ç®¿¡ ¹İÈ¯
+// 3. í’€ì— ë°˜í™˜
 PoolManager.Instance.Push(monster);
 ```
 
-### ObjectManager¿Í ÇÔ²² »ç¿ë
+### ObjectManagerì™€ í•¨ê»˜ ì‚¬ìš©
 
 ```csharp
-// ½ºÆù ½Ã pooling: true ¿É¼Ç »ç¿ë
+// ìŠ¤í° ì‹œ pooling: true ì˜µì…˜ ì‚¬ìš©
 Monster monster = ObjectManager.Instance.SpawnMonster("Monster", pooling: true);
 
-// Despawn ½Ã ÀÚµ¿À¸·Î Ç®¿¡ ¹İÈ¯
+// Despawn ì‹œ ìë™ìœ¼ë¡œ í’€ì— ë°˜í™˜
 ObjectManager.Instance.Despawn(monster);
 ```
 
 ---
 
-## Ç®¸µ Èå¸§
+## í’€ë§ íë¦„
 
-### 1. Reserve (¿¹¾à)
+### 1. Reserve (ì˜ˆì•½)
 
 ```csharp
 PoolManager.Instance.Reserve("Bullet", 50);
@@ -113,20 +113,20 @@ PoolManager.Instance.Reserve("Bullet", 50);
 
 ```
 @BulletPool
-¦§¦¡¦¡ Bullet (inactive)
-¦§¦¡¦¡ Bullet (inactive)
-¦§¦¡¦¡ ... (50°³)
-¦¦¦¡¦¡ Bullet (inactive)
++-- Bullet (inactive)
++-- Bullet (inactive)
++-- ... (50ê°œ)
++-- Bullet (inactive)
 ```
 
-### 2. Pop (´ë¿©)
+### 2. Pop (ëŒ€ì—¬)
 
 ```csharp
 GameObject bullet = PoolManager.Instance.Pop("Bullet");
 bullet.transform.position = spawnPosition;
 ```
 
-### 3. Push (¹İÈ¯)
+### 3. Push (ë°˜í™˜)
 
 ```csharp
 PoolManager.Instance.Push(bullet);
@@ -134,16 +134,16 @@ PoolManager.Instance.Push(bullet);
 
 ---
 
-## ±ÇÀå »ç¿ë ÆĞÅÏ
+## ê¶Œì¥ ì‚¬ìš© íŒ¨í„´
 
-### °ÔÀÓ ½ÃÀÛ ½Ã ¿¹¾à
+### ê²Œì„ ì‹œì‘ ì‹œ ì˜ˆì•½
 
 ```csharp
 public class LoadingScene : BaseSecne
 {
     void OnComplete()
     {
-        // ÀÚÁÖ »ç¿ëµÇ´Â ¿ÀºêÁ§Æ® ¹Ì¸® ¿¹¾à
+        // ìì£¼ ì‚¬ìš©ë˜ëŠ” ì˜¤ë¸Œì íŠ¸ ë¯¸ë¦¬ ì˜ˆì•½
         PoolManager.Instance.Reserve("Bullet", 100);
         PoolManager.Instance.Reserve("Effect_Hit", 50);
         PoolManager.Instance.Reserve("Monster", 20);
@@ -153,7 +153,7 @@ public class LoadingScene : BaseSecne
 }
 ```
 
-### ¾À ÀüÈ¯ ½Ã Á¤¸®
+### ì”¬ ì „í™˜ ì‹œ ì •ë¦¬
 
 ```csharp
 public void OnSceneUnload()
@@ -164,29 +164,29 @@ public void OnSceneUnload()
 
 ---
 
-## °èÃş ±¸Á¶ (·±Å¸ÀÓ)
+## ê³„ì¸µ êµ¬ì¡° (ëŸ°íƒ€ì„)
 
 ```
 Hierarchy
-¦§¦¡¦¡ @BulletPool
-¦¢   ¦§¦¡¦¡ Bullet (inactive)
-¦¢   ¦¦¦¡¦¡ Bullet (inactive)
-¦§¦¡¦¡ @MonsterPool
-¦¢   ¦§¦¡¦¡ Monster (inactive)
-¦¢   ¦¦¦¡¦¡ Monster (inactive)
-¦§¦¡¦¡ @Monsters (È°¼ºÈ­µÈ ¸ó½ºÅÍ)
-¦¢   ¦§¦¡¦¡ Monster (active)
-¦¢   ¦¦¦¡¦¡ Monster (active)
-¦¦¦¡¦¡ ...
++-- @BulletPool
+|   +-- Bullet (inactive)
+|   +-- Bullet (inactive)
++-- @MonsterPool
+|   +-- Monster (inactive)
+|   +-- Monster (inactive)
++-- @Monsters (í™œì„±í™”ëœ ëª¬ìŠ¤í„°)
+|   +-- Monster (active)
+|   +-- Monster (active)
++-- ...
 ```
 
 ---
 
-## Ç®¸µ ´ë»ó ±ÇÀå
+## í’€ë§ ëŒ€ìƒ ê¶Œì¥
 
-| ÃßÃµ | ºñÃßÃµ |
+| ì¶”ì²œ | ë¹„ì¶”ì²œ |
 |------|--------|
-| ÃÑ¾Ë, ÀÌÆåÆ® | ÇÃ·¹ÀÌ¾î (1°³) |
-| ¸ó½ºÅÍ, Àû | º¸½º (°íÀ¯) |
-| ¾ÆÀÌÅÛ, ÄÚÀÎ | UI ÆË¾÷ |
-| ÆÄÆ¼Å¬ | ¹è°æ ¿ÀºêÁ§Æ® |
+| ì´ì•Œ, ì´í™íŠ¸ | í”Œë ˆì´ì–´ (1ê°œ) |
+| ëª¬ìŠ¤í„°, ì  | ë³´ìŠ¤ (ê³ ìœ ) |
+| ì•„ì´í…œ, ì½”ì¸ | UI íŒì—… |
+| íŒŒí‹°í´ | ë°°ê²½ ì˜¤ë¸Œì íŠ¸ |
