@@ -1,33 +1,33 @@
-# ?? Scene
+# Scene
 
-¾À °ü¸® ½Ã½ºÅÛÀÔ´Ï´Ù.
+ì”¬ ê´€ë¦¬ ì‹œìŠ¤í…œì…ë‹ˆë‹¤.
 
-[¡ç ¸ŞÀÎÀ¸·Î µ¹¾Æ°¡±â](./README.md)
+[ë©”ì¸ìœ¼ë¡œ ëŒì•„ê°€ê¸°](./README.md)
 
 ---
 
-## °³¿ä
+## ê°œìš”
 
 ```
-BaseSecne (¸ğµç ¾ÀÀÇ º£ÀÌ½º)
-¦§¦¡¦¡ LoadingScene
-¦§¦¡¦¡ DevScene
-¦¦¦¡¦¡ GameScene (»ç¿ëÀÚ Á¤ÀÇ)
+BaseSecne (ëª¨ë“  ì”¬ì˜ ë² ì´ìŠ¤)
+â”œâ”€â”€ LoadingScene
+â”œâ”€â”€ DevScene
+â””â”€â”€ GameScene (ì‚¬ìš©ì ì •ì˜)
 ```
 
 ---
 
 ## BaseSecne
 
-¸ğµç ¾ÀµéÀÇ »óÀ§ Å¬·¡½ºÀÔ´Ï´Ù.
+ëª¨ë“  ì”¬ë“¤ì˜ ìƒìœ„ í´ë˜ìŠ¤ì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/Scenes/BaseSecne.cs`
+> `Assets/@Scripts/Scenes/BaseSecne.cs`
 
-| ¼Ó¼º | Å¸ÀÔ | ¼³¸í |
+| ì†ì„± | íƒ€ì… | ì„¤ëª… |
 |------|------|------|
-| `SceneType` | `Define.EScene` | ÇöÀç ¾ÀÀÇ Å¸ÀÔ |
+| `SceneType` | `Define.EScene` | í˜„ì¬ ì”¬ì˜ íƒ€ì… |
 
-### »ç¿ë ¿¹½Ã
+### ì‚¬ìš© ì˜ˆì‹œ
 
 ```csharp
 public class MyScene : BaseSecne
@@ -44,39 +44,39 @@ public class MyScene : BaseSecne
 
 ## SceneManager
 
-¾À ÀüÈ¯À» °ü¸®ÇÏ´Â ½Ì±ÛÅæ ¸Å´ÏÀúÀÔ´Ï´Ù.
+ì”¬ ì „í™˜ì„ ê´€ë¦¬í•˜ëŠ” ì‹±ê¸€í†¤ ë§¤ë‹ˆì €ì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/Managers/SceneManager.cs`
+> `Assets/@Scripts/Managers/SceneManager.cs`
 
-### ¼Ó¼º
+### ì†ì„±
 
-| ¼Ó¼º | Å¸ÀÔ | ¼³¸í |
+| ì†ì„± | íƒ€ì… | ì„¤ëª… |
 |------|------|------|
-| `CurrentScene` | `BaseSecne` | ÇöÀç ¾À ÀÎ½ºÅÏ½º ¹İÈ¯ |
-| `CurrentSceneType` | `Define.EScene` | ÇöÀç ¾À Å¸ÀÔ ¹İÈ¯ |
+| `CurrentScene` | `BaseSecne` | í˜„ì¬ ì”¬ ì¸ìŠ¤í„´ìŠ¤ ë°˜í™˜ |
+| `CurrentSceneType` | `Define.EScene` | í˜„ì¬ ì”¬ íƒ€ì… ë°˜í™˜ |
 
-### ¸Ş¼­µå
+### ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
+| ë©”ì„œë“œ | ë°˜í™˜ | ì„¤ëª… |
 |--------|------|------|
-| `LoadScene(EScene)` | `void` | ´Ù¸¥ ¾À ·Îµå |
+| `LoadScene(EScene)` | `void` | ë‹¤ë¥¸ ì”¬ ë¡œë“œ |
 
-### »ç¿ë ¿¹½Ã
+### ì‚¬ìš© ì˜ˆì‹œ
 
 ```csharp
-// ¾À ÀüÈ¯
+// ì”¬ ì „í™˜
 SceneManager.Instance.LoadScene(Define.EScene.DevScene);
 
-// ÇöÀç ¾À Á¤º¸ È®ÀÎ
+// í˜„ì¬ ì”¬ ì •ë³´ í™•ì¸
 var currentScene = SceneManager.Instance.CurrentScene;
 var sceneType = SceneManager.Instance.CurrentSceneType;
 ```
 
 ---
 
-## »õ ¾À Ãß°¡ ¹æ¹ı
+## ìƒˆ ì”¬ ì¶”ê°€ ë°©ë²•
 
-### 1. Define.cs¿¡ ¾À Å¸ÀÔ Ãß°¡
+### 1. Define.csì— ì”¬ íƒ€ì… ì¶”ê°€
 
 ```csharp
 public static class Define
@@ -86,12 +86,12 @@ public static class Define
         Unknown,
         LoadingScene,
         DevScene,
-        GameScene,    // Ãß°¡
+        GameScene,    // ì¶”ê°€
     }
 }
 ```
 
-### 2. ¾À Å¬·¡½º »ı¼º
+### 2. ì”¬ í´ë˜ìŠ¤ ìƒì„±
 
 ```csharp
 public class GameScene : BaseSecne
@@ -101,30 +101,31 @@ public class GameScene : BaseSecne
         base.Awake();
         SceneType = Define.EScene.GameScene;
 
-        // ÃÊ±âÈ­ ·ÎÁ÷
+        // ì´ˆê¸°í™” ë¡œì§
     }
 }
 ```
 
-### 3. Unity¿¡¼­ ¾À »ı¼º
+### 3. Unityì—ì„œ ì”¬ ìƒì„±
 
-1. `File > New Scene` À¸·Î »õ ¾À »ı¼º
-2. ºó GameObject¿¡ ¾À ½ºÅ©¸³Æ® Ãß°¡
-3. `File > Build Settings`¿¡¼­ ¾À µî·Ï
-4. **¾À ÆÄÀÏ¸í = enum ÀÌ¸§** (¿¹: `GameScene.unity`)
+1. `File > New Scene` ìœ¼ë¡œ ìƒˆ ì”¬ ìƒì„±
+2. ë¹ˆ GameObjectì— ì”¬ ìŠ¤í¬ë¦½íŠ¸ ì¶”ê°€
+3. `File > Build Settings`ì—ì„œ ì”¬ ë“±ë¡
+4. ì”¬ íŒŒì¼ëª… = enum ì´ë¦„ (ì˜ˆ: `GameScene.unity`)
 
 ---
 
-## ¾À Èå¸§ ¿¹½Ã
+## ì”¬ íë¦„ ì˜ˆì‹œ
 
 ```
 LoadingScene
-    ¡é ResourceManager.LoadAll()
-    ¡é DataManager.LoadData()
-    ¡é SceneManager.LoadScene(DevScene)
+    â”‚ ResourceManager.LoadAll()
+    â”‚ DataManager.LoadData()
+    â”‚ SceneManager.LoadScene(DevScene)
+    v
 DevScene
-    ¡é UIManager.ShowSceneUI<UI_DevScene>()
-    ¡é (°ÔÀÓ ÇÃ·¹ÀÌ)
+    â”‚ UIManager.ShowSceneUI<UI_DevScene>()
+    â”‚ (ê²Œì„ í”Œë ˆì´)
+    v
 GameScene
     ...
-```

@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 6511295848806822353}
   - component: {fileID: 1620893785761418549}
   m_Layer: 5
-  m_Name: InfoButton
+  m_Name: ClickButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 9055084044390288026}
   - component: {fileID: 7134229189709422911}
   m_Layer: 5
-  m_Name: PlayerName
+  m_Name: GoldText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -270,7 +270,7 @@ GameObject:
   - component: {fileID: 7752595766666819569}
   - component: {fileID: 8776284511180671311}
   m_Layer: 5
-  m_Name: InfoButtonText
+  m_Name: ClickButtonText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -323,7 +323,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Info
+  m_text: Click!
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

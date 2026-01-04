@@ -1,9 +1,10 @@
-using NUnit.Framework;
+ï»¿using NUnit.Framework;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Newtonsoft.Json;
+using System.Collections;
 
 
 public class DevScene : BaseSecne
@@ -14,9 +15,25 @@ public class DevScene : BaseSecne
 
         SceneType = Define.EScene.DevScene;
 
-        ResourceManager.Instance.LoadAll(); // ¸ðµç ¸®¼Ò½º ¸Þ¸ð¸®·Î ·Îµå
+        ResourceManager.Instance.LoadAll(); // ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ò½ï¿½ ï¿½Þ¸ð¸®·ï¿½ ï¿½Îµï¿½
+        DataManager.Instance.LoadData();
 
-        // UI
-        UIManager.Instance.ShowSceneUI<UI_DevScene>();
+        SoundManager.Instance.Play2D(Define.ESound.Bgm, "bgm");
+
+        StartCoroutine(CoPlaySound());
+
+        SaveManager.Instance.Load(); // ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½ (ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­)
+
+        SaveManager.Instance.StartAutoSave(); // ï¿½Úµï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+    }
+
+    IEnumerator CoPlaySound()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(5);
+
+            SoundManager.Instance.Play3D("explosion", gameObject, 1, 20);
+        }
     }
 }

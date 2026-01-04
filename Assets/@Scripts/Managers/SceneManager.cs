@@ -1,10 +1,10 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class SceneManager : Singleton<SceneManager>
 {
-    private BaseSecne _currentScene; // ÇöÀç ¾À
+    private BaseSecne _currentScene; // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
 
-    // ÇöÀç ½ÇÇàÁßÀÎ ¾À ¹ÝÈ¯
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½È¯
     public BaseSecne CurrentScene
     {
         get
@@ -16,7 +16,7 @@ public class SceneManager : Singleton<SceneManager>
         }
     }
 
-    // ÇöÀç ½ÇÇàÁßÀÎ ¾ÀÀÇ Å¸ÀÔ ¹ÝÈ¯
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ Å¸ï¿½ï¿½ ï¿½ï¿½È¯
     public Define.EScene CurrentSceneType
     {
         get
@@ -28,12 +28,12 @@ public class SceneManager : Singleton<SceneManager>
         }
     }
 
-    // ´Ù¸¥ ¾À ·Îµå
+    // ï¿½Ù¸ï¿½ ï¿½ï¿½ ï¿½Îµï¿½
     public void LoadScene(Define.EScene sceneType)
     {
         string sceneName = sceneType.ToString();
         UnityEngine.SceneManagement.SceneManager.LoadScene(sceneName);
-        _currentScene = null; // ¾ÀÀÌ º¯°æµÇ¾úÀ¸¹Ç·Î ÇöÀç ¾À ÂüÁ¶¸¦ ÃÊ±âÈ­
+        _currentScene = null; // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½Ç¾ï¿½ï¿½ï¿½ï¿½Ç·ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ê±ï¿½È­
     }
 
 }

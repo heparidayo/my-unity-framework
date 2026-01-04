@@ -1,22 +1,24 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
     static T _instance;
+    static bool _init = false;
 
     
     public static T Instance
     {
         get
         {
-            // T¶ó´Â ÀÌ¸§À» °¡Áø °ÔÀÓ ¿ÀºêÁ§Æ®°¡ ÇöÀç ¾À¿¡ ¾øÀ¸¸é »õ·Î »ý¼º
-            if (_instance == null)
+            // Tï¿½ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+            if (_instance == null && _init == false)
             {
+                _init = true; // unity null ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ È£ï¿½ï¿½Ç´ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ 
                 _instance = FindFirstObjectByType<T>();
 
                 if (_instance == null)
                 {
-                    // TÀÇ Å¸ÀÔ ÀÌ¸§À» °ÔÀÓ ¿ÀºêÁ§Æ® ÀÌ¸§À¸·Î »ç¿ë (typeof(T))
+                    // Tï¿½ï¿½ Å¸ï¿½ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Ì¸ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ (typeof(T))
                     GameObject go = new GameObject($"@{typeof(T)}"); 
                     _instance = go.AddComponent<T>();
                 }

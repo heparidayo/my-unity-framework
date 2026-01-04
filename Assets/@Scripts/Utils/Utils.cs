@@ -1,8 +1,8 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public static class Utils
 {
-    // ()¾È¿¡ GameObject¿¡¼­ T ÄÄÆ÷³ÍÆ®¸¦ Get/Add ÇØÁÜ
+    // ()ì•ˆì— GameObjectì—ì„œ T ì»´í¬ë„ŒíŠ¸ë¥¼ Get/Add í•´ì„œ ë°˜í™˜
     public static T GetOrAddComponent<T>(GameObject go) where T : Component
     {
         T component = go.GetComponent<T>();
@@ -12,7 +12,7 @@ public static class Utils
         return component;
     }
 
-    // ()¾È¿¡ GameObjectÀÇ ÀÚ½Ä Áß name°ú ÀÏÄ¡ÇÏ´Â GameObject¸¦ Ã£¾Æ ¹İÈ¯
+    // ()ì•ˆì— GameObjectì˜ ìì‹ ì¤‘ nameê³¼ ì¼ì¹˜í•˜ëŠ” GameObjectë¥¼ ì°¾ì•„ ë°˜í™˜
     public static GameObject FindChildGameObject(GameObject go, string name, bool recursive = true)
     {
         if (go == null)
@@ -20,7 +20,7 @@ public static class Utils
 
         if (recursive == false)
         {
-            // Á÷°è ÀÚ½Ä¸¸ °Ë»ö
+            // ì§ê³„ ìì‹ë§Œ ê²€ìƒ‰
             for (int i = 0; i < go.transform.childCount; i++)
             {
                 Transform child = go.transform.GetChild(i);
@@ -30,7 +30,7 @@ public static class Utils
         }
         else
         {
-            // ¸ğµç ÀÚ½Ä °Ë»ö (ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ® Æ÷ÇÔ - Àá½Ã ²¨µĞ UI»©¸ÔÁö ¾Êµµ·Ï)
+            // ëª¨ë“  ìì‹ ê²€ìƒ‰ (ë¹„í™œì„±í™”ëœ ì˜¤ë¸Œì íŠ¸ í¬í•¨ - ë³´í†µ ì²˜ìŒ UIë¡œë”©ì‹œ í•„ìš”í•¨)
             Transform[] children = go.GetComponentsInChildren<Transform>(includeInactive: true); 
             foreach (Transform child in children)
             {
@@ -41,7 +41,7 @@ public static class Utils
         return null;
     }
 
-    // ()¾È¿¡ GameObjectÀÇ ÀÚ½Ä Áß T ÄÄÆ÷³ÍÆ®¸¦ Ã£¾Æ ¹İÈ¯
+    // ()ì•ˆì— GameObjectì˜ ìì‹ ì¤‘ T ì»´í¬ë„ŒíŠ¸ë¥¼ ì°¾ì•„ ë°˜í™˜
     public static T FindChildComponent<T>(GameObject go, string name = null, bool recursive = false) where T : Object
     {
         if (go == null) 
@@ -49,7 +49,7 @@ public static class Utils
 
         if (recursive == false)
         {
-            // Á÷°è ÀÚ½Ä¸¸ °Ë»ö
+            // ì§ê³„ ìì‹ë§Œ ê²€ìƒ‰
             for (int i = 0; i < go.transform.childCount; i++)
             {
                 Transform child = go.transform.GetChild(i);
@@ -65,7 +65,7 @@ public static class Utils
         }
         else
         {
-            // ¸ğµç ÀÚ½Ä °Ë»ö (ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ® Æ÷ÇÔ - Àá½Ã ²¨µĞ UI»©¸ÔÁö ¾Êµµ·Ï)
+            // ëª¨ë“  ìì‹ ê²€ìƒ‰ (ë¹„í™œì„±í™”ëœ ì˜¤ë¸Œì íŠ¸ í¬í•¨ - ë³´í†µ ì²˜ìŒ UIë¡œë”©ì‹œ í•„ìš”í•¨)
             T[] children = go.GetComponentsInChildren<T>(includeInactive: true);
             foreach (T child in children)
             {
@@ -74,6 +74,21 @@ public static class Utils
             }
             return null;
         }
-        
     }
+
+    public static Transform GetRootTransform(ref Transform root, string name, Transform parent = null)
+    {
+        if (root == null)
+        {
+            GameObject go = GameObject.Find(name);
+            if (parent == null)
+                go = new GameObject(name);
+
+            root = go.transform;
+            root.SetParent(parent);
+        }
+        return root;
+    }
+
+
 }

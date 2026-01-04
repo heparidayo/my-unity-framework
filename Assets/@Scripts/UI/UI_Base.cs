@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -6,20 +6,39 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
-// ¸ðµç UI´Â ÂüÁ¶/¿¬µ¿À» À§ÇØ UI_Base¸¦ »ó¼Ó¹Þ´Â´Ù
+// ï¿½ï¿½ï¿½ UIï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ UI_Baseï¿½ï¿½ ï¿½ï¿½Ó¹Þ´Â´ï¿½
 public class UI_Base : MonoBehaviour
 {
     protected Dictionary<Type, Object[]> _objects = new Dictionary<Type, Object[]>();
 
     protected virtual void Awake()
     {
-        // EventSystemÀÌ ¾À¿¡ ¾øÀ¸¸é »ý¼º (¹öÆ° ¸ÔÅë Çö»ó ¹æÁö)
+        // EventSystemï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ (ï¿½ï¿½Æ° ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
         if (Object.FindAnyObjectByType<EventSystem>() == null)
             ResourceManager.Instance.Instantiate("EventSystem");
+    }
+
+    protected virtual void Start()
+    {
+        RefreshUI();
+    }
+
+    protected virtual void OnEnable()
+    {
+        EventManager.Instance.AddEvent(Define.EEventType.LanguageChanged, RefreshUI);
+    }
+
+    protected virtual void OnDisable()
+    {
+        EventManager.Instance.RemoveEvent(Define.EEventType.LanguageChanged, RefreshUI);
+    }
+
+    public virtual void RefreshUI()
+    {
 
     }
 
-    // ÇïÆÛ ÇÔ¼öµé
+    // ï¿½ï¿½ï¿½ï¿½ ï¿½Ô¼ï¿½ï¿½ï¿½
     protected void BindObjects(Type type) { Bind<GameObject>(type); }
     protected void BindImages(Type type) { Bind<Image>(type); }
     protected void BindTexts(Type type) { Bind<TMP_Text>(type); }
@@ -30,9 +49,9 @@ public class UI_Base : MonoBehaviour
     protected TMP_Text GetText(int idx) { return Get<TMP_Text>(idx); }
     protected Button GetButton(int idx) { return Get<Button>(idx); }
 
-    // typeÀ» °Ç³»ÁÖ¸é, C#ÀÇ reflection ±â´ÉÀ» ÀÌ¿ë
-    // 1. enum¿¡ Á¤ÀÇµÈ ÀÌ¸§µéÀ» names ¹è¿­¿¡ º¹¿ø { Button: "PlayerName", "InfoButtonText" }
-    // 2. names ¹è¿­À» µ¹¸ç, ÇØ´ç ÀÌ¸§À» °¡Áø ÀÚ½Ä ¿ÀºêÁ§Æ®¸¦ Ã£¾Æ¼­ objects ¹è¿­¿¡ ÀúÀå
+    // typeï¿½ï¿½ ï¿½Ç³ï¿½ï¿½Ö¸ï¿½, C#ï¿½ï¿½ reflection ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì¿ï¿½
+    // 1. enumï¿½ï¿½ ï¿½ï¿½ï¿½Çµï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ï¿½ï¿½ names ï¿½è¿­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ { Button: "PlayerName", "InfoButtonText" }
+    // 2. names ï¿½è¿­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½, ï¿½Ø´ï¿½ ï¿½Ì¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ú½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ Ã£ï¿½Æ¼ï¿½ objects ï¿½è¿­ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     protected void Bind<T>(Type type) where T : Object
     {
         string[] names = Enum.GetNames(type); // 1
@@ -49,15 +68,15 @@ public class UI_Base : MonoBehaviour
                 Debug.Log($"Failed to bind! {names[i]}");
         }
 
-        _objects.Add(typeof(T), objects); // TypeÀ» key·Î, objects[]À» value·Î µñ¼Å³Ê¸®¿¡ ÀúÀå
+        _objects.Add(typeof(T), objects); // Typeï¿½ï¿½ keyï¿½ï¿½, objects[]ï¿½ï¿½ valueï¿½ï¿½ ï¿½ï¿½Å³Ê¸ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
     }
 
-    // ÇÊ¿äÇÑ ¿ÀºêÁ§Æ® Get<T>(idx)·Î ²¨³»¿À±â
+    // ï¿½Ê¿ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® Get<T>(idx)ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     protected T Get<T>(int idx) where T : Object
     {
         if (_objects.TryGetValue(typeof(T), out Object[] objects) == false)
             return null;
 
-        return objects[idx] as T; // Çü º¯È¯
+        return objects[idx] as T; // ï¿½ï¿½ ï¿½ï¿½È¯
     }
 }

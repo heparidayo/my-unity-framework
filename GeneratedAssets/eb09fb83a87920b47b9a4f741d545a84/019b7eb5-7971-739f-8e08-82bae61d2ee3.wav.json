@@ -1,0 +1,13 @@
+{
+    "asset": "eb09fb83a87920b47b9a4f741d545a84",
+    "fileName": "019b7eb5-7971-739f-8e08-82bae61d2ee3.wav",
+    "prompt": "piano, bgm",
+    "negativePrompt": "",
+    "model": "6ab5371b-d771-4e55-b856-fb0296eaf50c",
+    "modelName": "Beatoven Music Generation",
+    "customSeed": -1,
+    "w3CTraceId": "51c4a5dc11b921743a223d110ff0eb86",
+    "duration": 10.0,
+    "autoTrim": false,
+    "hasReference": false
+}

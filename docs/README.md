@@ -1,69 +1,93 @@
 # My Unity Framework
 
-Unity ÇÁ·ÎÁ§Æ®¸¦ À§ÇÑ °æ·® ÇÁ·¹ÀÓ¿öÅ©ÀÔ´Ï´Ù.  
-Scene, Resource, Data, UI¸¦ °ü¸®ÇÏ´Â ÇÙ½É ½Ã½ºÅÛÀ» Á¦°øÇÕ´Ï´Ù.
+Unity ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ®ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½æ·® ï¿½ï¿½ï¿½ï¿½ï¿½Ó¿ï¿½Å©ï¿½Ô´Ï´ï¿½.  
+Scene, Resource, Data, UI, Event, Object, Pool, Sound, Localization, Saveï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½Ù½ï¿½ ï¿½Ã½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Õ´Ï´ï¿½.
 
 > **Unity Version**: 6000.3.2f1  
 > **Target**: .NET Standard 2.1
 
 ---
 
-## ?? ¹®¼­
+## ï¿½ï¿½ï¿½ï¿½
 
-| ¹®¼­ | ¼³¸í |
+### Core Systems
+| ï¿½ï¿½ï¿½ï¿½ | ï¿½ï¿½ï¿½ï¿½ |
 |------|------|
-| [Scene](./Scene.md) | ¾À °ü¸® ½Ã½ºÅÛ |
-| [Resource](./Resource.md) | ¸®¼Ò½º ·Îµù ¹× °ü¸® |
-| [Data](./Data.md) | JSON µ¥ÀÌÅÍ °ü¸® |
-| [UI](./UI.md) | UI ½Ã½ºÅÛ (Scene UI, Popup UI) |
+| [Scene](./Scene.md) | ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã½ï¿½ï¿½ï¿½ |
+| [Resource](./Resource.md) | ï¿½ï¿½ï¿½Ò½ï¿½ ï¿½Îµï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ |
+| [Data](./Data.md) | JSON ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ Config ï¿½ï¿½ï¿½ï¿½ |
+| [UI](./UI.md) | UI ï¿½Ã½ï¿½ï¿½ï¿½ (Scene UI, Popup UI) |
+
+### Game Systems
+| ï¿½ï¿½ï¿½ï¿½ | ï¿½ï¿½ï¿½ï¿½ |
+|------|------|
+| [Event](./Event.md) | ï¿½Ìºï¿½Æ® ï¿½Ã½ï¿½ï¿½ï¿½ (Observer ï¿½ï¿½ï¿½ï¿½) |
+| [Object](./Object.md) | ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ (Factory ï¿½ï¿½ï¿½ï¿½) |
+| [Pool](./Pool.md) | ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® Ç®ï¿½ï¿½ ï¿½Ã½ï¿½ï¿½ï¿½ |
+| [Sound](./Sound.md) | 2D/3D ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ |
+| [Localization](./Localization.md) | ï¿½Ù±ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½Ã½ï¿½ï¿½ï¿½ |
+| [Save](./Save.md) | ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½/ï¿½Îµï¿½ |
 
 ---
 
-## ?? ÇÁ·ÎÁ§Æ® ±¸Á¶
+## ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½
 
 ```
 Assets/
-¦§¦¡¦¡ @Dev/                           # °³¹ß/Å×½ºÆ®¿ë
-¦¢   ¦§¦¡¦¡ LoadingScene.cs
-¦¢   ¦§¦¡¦¡ DevScene.cs
-¦¢   ¦§¦¡¦¡ UI_DevScene.cs
-¦¢   ¦§¦¡¦¡ UI_InventoryPopup.cs
-¦¢   ¦§¦¡¦¡ UI_InventoryPopup_Item.cs
-¦¢   ¦¦¦¡¦¡ UI_DetailPopup.cs
-¦§¦¡¦¡ @ExcelData/                     # Excel/CSV ¿øº» µ¥ÀÌÅÍ
-¦§¦¡¦¡ @Scripts/
-¦¢   ¦§¦¡¦¡ Data/                       # µ¥ÀÌÅÍ Å¬·¡½º Á¤ÀÇ
-¦¢   ¦¢   ¦¦¦¡¦¡ ItemData.cs
-¦¢   ¦§¦¡¦¡ Editor/                     # ¿¡µðÅÍ µµ±¸
-¦¢   ¦¢   ¦¦¦¡¦¡ DataTransformer.cs
-¦¢   ¦§¦¡¦¡ Managers/                   # ½Ì±ÛÅæ ¸Å´ÏÀú
-¦¢   ¦¢   ¦§¦¡¦¡ Singleton.cs
-¦¢   ¦¢   ¦§¦¡¦¡ SceneManager.cs
-¦¢   ¦¢   ¦§¦¡¦¡ ResourceManager.cs
-¦¢   ¦¢   ¦§¦¡¦¡ DataManager.cs
-¦¢   ¦¢   ¦¦¦¡¦¡ UIManager.cs
-¦¢   ¦§¦¡¦¡ Scenes/                     # ¾À º£ÀÌ½º Å¬·¡½º
-¦¢   ¦¢   ¦¦¦¡¦¡ BaseSecne.cs
-¦¢   ¦§¦¡¦¡ UI/                         # UI ½Ã½ºÅÛ
-¦¢   ¦¢   ¦§¦¡¦¡ UI_Base.cs
-¦¢   ¦¢   ¦§¦¡¦¡ Scene/
-¦¢   ¦¢   ¦¢   ¦¦¦¡¦¡ UI_Scene.cs
-¦¢   ¦¢   ¦¦¦¡¦¡ Popup/
-¦¢   ¦¢       ¦¦¦¡¦¡ UI_Popup.cs
-¦¢   ¦¦¦¡¦¡ Utils/                      # À¯Æ¿¸®Æ¼
-¦¢       ¦§¦¡¦¡ Define.cs
-¦¢       ¦§¦¡¦¡ Utils.cs
-¦¢       ¦¦¦¡¦¡ Extension.cs
-¦¦¦¡¦¡ Resources/
-    ¦§¦¡¦¡ Prefabs/                    # UI ÇÁ¸®ÆÕ
-    ¦¦¦¡¦¡ Data/JsonData/              # º¯È¯µÈ JSON µ¥ÀÌÅÍ
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ @Dev/                           # ï¿½ï¿½ï¿½ï¿½/ï¿½×½ï¿½Æ®ï¿½ï¿½
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ @ExcelData/                     # Excel/CSV ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ @Scripts/
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Config/                     # ScriptableObject ï¿½ï¿½ï¿½ï¿½
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ GameConfig.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ LocalizationConfig.cs
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Controllers/                # ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½Æ®ï¿½Ñ·ï¿½
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ObjectBase.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Creature/
+ï¿½ï¿½   ï¿½ï¿½       ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Creature.cs
+ï¿½ï¿½   ï¿½ï¿½       ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Player.cs
+ï¿½ï¿½   ï¿½ï¿½       ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Monster.cs
+ï¿½ï¿½   ï¿½ï¿½       ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Npc.cs
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Data/                       # ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Å¬ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ItemData.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ TextData.cs
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Editor/                     # ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ DataTransformer.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ SaveManagerEditor.cs
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Managers/                   # ï¿½Ì±ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Singleton.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ SceneManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ResourceManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ DataManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ UIManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ EventManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ObjectManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ PoolManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ GameManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ SoundManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ LocalizationManager.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ SaveManager.cs
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Scenes/                     # ï¿½ï¿½ ï¿½ï¿½ï¿½Ì½ï¿½ Å¬ï¿½ï¿½ï¿½ï¿½
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ BaseSecne.cs
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ UI/                         # UI ï¿½Ã½ï¿½ï¿½ï¿½
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ UI_Base.cs
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Scene/
+ï¿½ï¿½   ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Popup/
+ï¿½ï¿½   ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Utils/                      # ï¿½ï¿½Æ¿ï¿½ï¿½Æ¼
+ï¿½ï¿½       ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Define.cs
+ï¿½ï¿½       ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Utils.cs
+ï¿½ï¿½       ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Extension.cs
+ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Resources/
+    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Prefabs/
+    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Sounds/
+    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Config/
+    ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Data/JsonData/
 ```
 
 ---
 
-## ?? Quick Start
+## Quick Start
 
-### 1. LoadingScene (ÃÊ±âÈ­)
+### 1. LoadingScene (ï¿½Ê±ï¿½È­)
 
 ```csharp
 public class LoadingScene : BaseSecne
@@ -73,27 +97,26 @@ public class LoadingScene : BaseSecne
         base.Awake();
         SceneType = Define.EScene.LoadingScene;
 
-        // 1. ¸®¼Ò½º ·Îµå
+        // 1. ï¿½ï¿½ï¿½Ò½ï¿½ ï¿½Îµï¿½
         ResourceManager.Instance.LoadAll(OnProgress, OnComplete);
-    }
-
-    void OnProgress(float value)
-    {
-        Debug.Log($"Loading: {value * 100}%");
     }
 
     void OnComplete()
     {
-        // 2. µ¥ÀÌÅÍ ·Îµå
+        // 2. ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Îµï¿½
         DataManager.Instance.LoadData();
+
+        // 3. ï¿½ï¿½ï¿½Ìºï¿½ ï¿½Îµï¿½
+        SaveManager.Instance.Load();
+        SaveManager.Instance.StartAutoSave();
         
-        // 3. ´ÙÀ½ ¾ÀÀ¸·Î ÀÌµ¿
+        // 4. ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ìµï¿½
         SceneManager.Instance.LoadScene(Define.EScene.DevScene);
     }
 }
 ```
 
-### 2. GameScene (»ç¿ë)
+### 2. GameScene (ï¿½ï¿½ï¿½)
 
 ```csharp
 public class GameScene : BaseSecne
@@ -103,96 +126,94 @@ public class GameScene : BaseSecne
         base.Awake();
         SceneType = Define.EScene.GameScene;
 
-        // ¸®¼Ò½º »ç¿ë
-        ResourceManager.Instance.Instantiate("Player");
+        // ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ (Ç®ï¿½ï¿½ ï¿½ï¿½ï¿½)
+        PoolManager.Instance.Reserve("Monster", 10);
+        ObjectManager.Instance.SpawnMonster("Monster", pooling: true);
 
-        // Scene UI Ç¥½Ã
+        // UI Ç¥ï¿½ï¿½
         UIManager.Instance.ShowSceneUI<UI_GameScene>();
 
-        // Popup UI Ç¥½Ã
-        UIManager.Instance.ShowPopupUI<UI_InventoryPopup>();
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½
+        SoundManager.Instance.Play2D(Define.ESound.Bgm, "BgmMain");
 
-        // µ¥ÀÌÅÍ »ç¿ë
-        var itemData = DataManager.Instance.ItemDict[1001];
+        // ï¿½Ìºï¿½Æ® ï¿½ï¿½ï¿½ï¿½
+        EventManager.Instance.AddEvent(Define.EEventType.GoldChanged, OnGoldChanged);
+    }
+
+    void OnGoldChanged()
+    {
+        Debug.Log($"Gold: {GameManager.Instance.Gold}");
     }
 }
 ```
 
 ---
 
-## ??? Utils
+## Utils
 
 ### Singleton\<T\>
 
-MonoBehaviour ½Ì±ÛÅæ º£ÀÌ½º Å¬·¡½ºÀÔ´Ï´Ù.
+MonoBehaviour ï¿½Ì±ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ì½ï¿½ Å¬ï¿½ï¿½ï¿½ï¿½ï¿½Ô´Ï´ï¿½.
 
-- ÀÎ½ºÅÏ½º°¡ ¾øÀ¸¸é ÀÚµ¿ »ý¼º
-- `DontDestroyOnLoad` ÀÚµ¿ Àû¿ë
-- GameObject ÀÌ¸§: `@{Å¸ÀÔÀÌ¸§}`
+- ï¿½Î½ï¿½ï¿½Ï½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Úµï¿½ ï¿½ï¿½ï¿½ï¿½
+- `DontDestroyOnLoad` ï¿½Úµï¿½ ï¿½ï¿½ï¿½ï¿½
+- GameObject ï¿½Ì¸ï¿½: `@{Å¸ï¿½ï¿½ï¿½Ì¸ï¿½}`
 
 ```csharp
 public class MyManager : Singleton<MyManager>
 {
-    // ÀÚµ¿À¸·Î ½Ì±ÛÅæÀÌ µÊ
+    // ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ì±ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½
 }
-
-// »ç¿ë
-MyManager.Instance.DoSomething();
 ```
 
 ### Utils
 
-À¯Æ¿¸®Æ¼ Á¤Àû ¸Þ¼­µå ¸ðÀ½ÀÔ´Ï´Ù.
-
-| ¸Þ¼­µå | ¼³¸í |
+| ï¿½Þ¼ï¿½ï¿½ï¿½ | ï¿½ï¿½ï¿½ï¿½ |
 |--------|------|
-| `GetOrAddComponent<T>(go)` | ÄÄÆ÷³ÍÆ® Get ¶Ç´Â Add |
-| `FindChildGameObject(go, name, recursive)` | ÀÚ½Ä GameObject °Ë»ö |
-| `FindChildComponent<T>(go, name, recursive)` | ÀÚ½Ä ÄÄÆ÷³ÍÆ® °Ë»ö |
+| `GetOrAddComponent<T>(go)` | ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® Get ï¿½Ç´ï¿½ Add |
+| `FindChildGameObject(go, name, recursive)` | ï¿½Ú½ï¿½ GameObject ï¿½Ë»ï¿½ |
+| `FindChildComponent<T>(go, name, recursive)` | ï¿½Ú½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½Ë»ï¿½ |
+| `GetRootTransform(ref root, name, parent)` | ï¿½ï¿½Æ® Transform ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½/ï¿½ï¿½ï¿½ï¿½ |
 
 ### Extension
 
-GameObject/Transform È®Àå ¸Þ¼­µåÀÔ´Ï´Ù.
-
-| ¸Þ¼­µå | ¼³¸í |
+| ï¿½Þ¼ï¿½ï¿½ï¿½ | ï¿½ï¿½ï¿½ï¿½ |
 |--------|------|
-| `go.GetOrAddComponent<T>()` | ÄÄÆ÷³ÍÆ® Get ¶Ç´Â Add |
-| `go.DestroyChildren()` | ¸ðµç ÀÚ½Ä ¿ÀºêÁ§Æ® »èÁ¦ |
-| `transform.DestroyChildren()` | ¸ðµç ÀÚ½Ä ¿ÀºêÁ§Æ® »èÁ¦ |
+| `go.GetOrAddComponent<T>()` | ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® Get ï¿½Ç´ï¿½ Add |
+| `go.DestroyChildren()` | ï¿½ï¿½ï¿½ ï¿½Ú½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ |
+| `transform.DestroyChildren()` | ï¿½ï¿½ï¿½ ï¿½Ú½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Æ® ï¿½ï¿½ï¿½ï¿½ |
 
 ### Define
-
-enum Á¤ÀÇ Àü¿ë Å¬·¡½ºÀÔ´Ï´Ù.
 
 ```csharp
 public static class Define
 {
-    public enum EScene
-    {
-        Unknown,
-        LoadingScene,
-        DevScene,
-    }
+    public enum EScene { Unknown, LoadingScene, DevScene }
+    public enum EEventType { None, GoldChanged, LanguageChanged }
+    public enum ESound { Bgm, Effect, MaxCount }
+    public enum ELanguage { KOR, ENG, JPN }
 }
 ```
 
 ---
 
-## ?? Progress
+## Progress
 
 - [x] Scene Manager
 - [x] Resource Manager
-- [x] Data Manager
-- [x] UI Manager
-  - [x] Scene UI
-  - [x] Popup UI (Stack ±â¹Ý)
-  - [x] Sub Item UI
-- [ ] Sound Manager
-- [ ] Object Pooling ½Ã½ºÅÛ
-- [ ] Addressables ±â¹Ý ResourceLoader
+- [x] Data Manager (JSON + ScriptableObject Config)
+- [x] UI Manager (Scene UI, Popup UI, Sub Item UI)
+- [x] Event Manager (Observer ï¿½ï¿½ï¿½ï¿½)
+- [x] Object Manager (Factory ï¿½ï¿½ï¿½ï¿½)
+- [x] Pool Manager (ObjectPool È°ï¿½ï¿½)
+- [x] Game Manager (ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½)
+- [x] Sound Manager (2D/3D ï¿½ï¿½ï¿½ï¿½)
+- [x] Localization Manager (ï¿½Ù±ï¿½ï¿½ï¿½ + ï¿½ï¿½Æ®)
+- [x] Save Manager (JSON ï¿½ï¿½ï¿½ï¿½È­ + ï¿½Úµï¿½ï¿½ï¿½ï¿½ï¿½)
+- [ ] Ads Manager
 
 ---
 
-## ?? License
+## License
 
 MIT License

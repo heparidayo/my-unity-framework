@@ -1,24 +1,25 @@
-using Mono.Cecil;
+ï»¿using Mono.Cecil;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public interface IResourceLoader
 {
-    // 1. ¸ğµç ¸®¼Ò½º ¸Ş¸ğ¸®·Î ·Îµå (float => onProgress) (void => onComplete)
-    // 2. ¸Ş¸ğ¸®¿¡¼­ Æ¯Á¤ ¸®¼Ò½º ²¨³»±â
-    // 3. Æ¯Á¤ ÇÁ¸®ÆÕÀ» ÀÎ½ºÅÏ½ºÈ­(½ÇÁ¦ ¾À¿¡ ¹èÄ¡)
-    // 4. ¸ğµç ¸®¼Ò½º¸¦ ¸Ş¸ğ¸®¿¡¼­ ÇØÁ¦
+    // 1. ëª¨ë“  ë¦¬ì†ŒìŠ¤ ë©”ëª¨ë¦¬ë¡œ ë¡œë“œ (float => onProgress) (void => onComplete)
+    // 2. ë©”ëª¨ë¦¬ì—ì„œ íŠ¹ì • ë¦¬ì†ŒìŠ¤ ê°€ì ¸ì˜´
+    // 3. íŠ¹ì • í”„ë¦¬íŒ¹ì„ ì¸ìŠ¤í„´ìŠ¤í™”(ì”¬ì— ì‹¤ì œ ë°°ì¹˜)
+    // 4. ëª¨ë“  ë¦¬ì†ŒìŠ¤ë¥¼ ë©”ëª¨ë¦¬ì—ì„œ í•´ì œ
 
     void LoadAll(Action<float> onProgress = null, Action onComplete = null);
     T Get<T>(string key) where T : UnityEngine.Object;
     GameObject Instantiate(string key, Transform aprent = null);
+    void Destroy(GameObject go); // ì¶”ê°€
     void ReleaseAll();
 }
 
 public class ResourceManager : Singleton<ResourceManager>
 {
-    // ´Ù¸¥ ÇÁ·ÎÁ§Æ®¿¡¼­´Â, ResourcesLoader¸¸ ¹Ù²ã³¢¿ì¸é µÈ´Ù.
+    // ë‹¤ë¥¸ í”„ë¡œì íŠ¸ì—ì„œëŠ”, ResourcesLoaderë§Œ ë°”ê¿”ë¼ë©´ ëœë‹¤.
     IResourceLoader _loader = new ResourcesLoader(); 
 
     public void LoadAll(Action<float> onProgress = null, Action onComplete = null)
@@ -36,6 +37,11 @@ public class ResourceManager : Singleton<ResourceManager>
         return _loader.Instantiate(key, parent);
     }
 
+    public void Destroy(GameObject go)
+    {
+        _loader.Destroy(go);
+    }
+
     public void ReleaseAll()
     {
         _loader.ReleaseAll();
@@ -44,34 +50,34 @@ public class ResourceManager : Singleton<ResourceManager>
 
 public class ResourcesLoader : IResourceLoader
 {
-    // ¸Ş¸ğ¸®¿¡ ²¨³»µĞ ¸®¼Ò½ºµé
+    // ë©”ëª¨ë¦¬ì— ì˜¬ë¼ê°„ ë¦¬ì†ŒìŠ¤ë“¤
     private Dictionary<string, UnityEngine.Object> _resources = new Dictionary<string, UnityEngine.Object>();
 
     public void LoadAll(Action<float> onProgress = null, Action onComplete = null)
     {
-        // ·ÎµùÇÒ ¸®¼Ò½ºµéÀÇ °æ·Î ¸ñ·Ï
-        List<string> paths = new List<string> { "Prefabs", "Data/JsonData" };
+        // ë¡œë“œí•  ë¦¬ì†ŒìŠ¤ë“¤ì˜ ê²½ë¡œ ëª©ë¡
+        List<string> paths = new List<string> { "Prefabs", "Config", "Data/JsonData", "Sounds" };
         int totalPaths = paths.Count;
         int loadedPaths = 0;
 
         foreach (string path in paths)
         {
-            // ÇØ´ç °æ·ÎÀÇ ¸ğµç ¸®¼Ò½º ·Îµå, ¸Ş¸ğ¸®¿¡ ÀúÀå (_resources)
+            // í•´ë‹¹ ê²½ë¡œì˜ ëª¨ë“  ë¦¬ì†ŒìŠ¤ ë¡œë“œ, ë©”ëª¨ë¦¬ì— ì €ì¥ (_resources)
             UnityEngine.Object[] resources = Resources.LoadAll(path);
             foreach (UnityEngine.Object resource in resources)
             {
-                // fullKey = ¸®¼Ò½ºÀÌ¸§_Å¸ÀÔÀÌ¸§
+                // fullKey = ë¦¬ì†ŒìŠ¤ì´ë¦„_íƒ€ì…ì´ë¦„
                 string fullKey = $"{resource.name}_{resource.GetType().Name}";
                 if (_resources.ContainsKey(fullKey) == false)
                     _resources.Add(fullKey, resource);
             }
 
-            // ·Îµù °æ·Î 1°³ ¿Ï·á
+            // ë¡œë“œ ê²½ë¡œ 1ê°œ ì™„ë£Œ
             loadedPaths++;
             float progress = (float)loadedPaths / totalPaths;
             onProgress?.Invoke(progress);
 
-            // ·Îµù ¸ğµÎ ¿Ï·á
+            // ë¡œë“œ ê²½ë¡œ ì™„ë£Œ
             if (loadedPaths >= totalPaths)
                 onComplete?.Invoke();
         }
@@ -96,6 +102,14 @@ public class ResourcesLoader : IResourceLoader
         instance.name = prefab.name;
         return instance;
 
+    }
+
+    public void Destroy(GameObject go)
+    {
+        if (go == null)
+            return;
+
+        UnityEngine.Object.Destroy(go);
     }
 
     public void ReleaseAll()

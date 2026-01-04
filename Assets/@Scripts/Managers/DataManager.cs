@@ -1,13 +1,13 @@
-using System.Collections.Generic;
+ï»¿using System.Collections.Generic;
 using UnityEngine;
 
-// °ËÁõ ÀÎÅÍÆäÀÌ½º
+// ê²€ì¦ ì¸í„°í˜ì´ìŠ¤
 public interface IValidate
 {
     bool Validate();
 }
 
-// µ¥ÀÌÅÍ ·Î´õ ÀÎÅÍÆäÀÌ½º
+// ë°ì´í„° ë¡œë” ì¸í„°í˜ì´ìŠ¤
 public interface IDataLoader<Key, Value> : IValidate
 {
     Dictionary<Key, Value> MakeDict();
@@ -15,20 +15,38 @@ public interface IDataLoader<Key, Value> : IValidate
 
 public class DataManager : Singleton<DataManager>
 {
-    // °ËÁõÀÌ ÇÊ¿äÇÑ ·Î´õµé
-    // ·Î´õ : JSON µ¥ÀÌÅÍ¸¦ ¸Ş¸ğ¸®·Î ·ÎµåÇÏ´Â ¿ªÇÒÀ» ÇÏ´Â Å¬·¡½º
+    // ë°ì´í„° ê²€ì¦ì— í•„ìš”í•œ ë¡œë”ë“¤
+    // ë¡œë” : JSON ë°ì´í„°ë¥¼ ë©”ëª¨ë¦¬ë¡œ ë¡œë“œí•˜ëŠ” ì—­í• ì„ í•˜ëŠ” í´ë˜ìŠ¤
     private HashSet<IValidate> _loaders = new HashSet<IValidate>();
 
+    public GameConfig GameConfig { get; private set; }
+    public LocalizationConfig LocalizationConfig { get; private set; }
+
+    public Dictionary<string, TextData> TextDict { get; private set; } = new Dictionary<string, TextData>();
     public Dictionary<int, ItemData> ItemDict { get; private set; } = new Dictionary<int, ItemData>();
 
     public void LoadData()
     {
-        // µñ¼Å³Ê¸® ÇüÅÂ·Î µ¥ÀÌÅÍ¸¦ ·Îµå ÈÄ
-        ItemDict = LoadJson<ItemDataLoader, int, ItemData>("ItemData").MakeDict();
+        // ScriptableObject ì„¤ì • ë°ì´í„° ë¡œë“œ
+        GameConfig = LoadScriptableObject<GameConfig>("GameConfig");
+        LocalizationConfig = LoadScriptableObject<LocalizationConfig>("LocalizationConfig");
+
+        // JSON ê²Œì„ ë°ì´í„° ë¡œë“œ
+        TextDict = LoadJson<TextDataLoader, string, TextData>("TextData").MakeDict(); 
+        ItemDict = LoadJson<ItemDataLoader, int, ItemData>("ItemData").MakeDict(); 
         // TODO
 
-        // µ¥ÀÌÅÍ °ËÁõ
-        Validate();
+        Validate(); // ë°ì´í„° ê²€ì¦
+    }
+
+    private T LoadScriptableObject<T>(string path) where T : ScriptableObject
+    {
+        T asset = ResourceManager.Instance.Get<T>(path);
+        if (asset == null)
+            Debug.LogError($"Failed to load ScriptableObject at path: {path}");
+
+        Debug.Log(path);
+        return asset;
     }
 
     private Loader LoadJson<Loader, Key, Value>(string path) where Loader : IDataLoader<Key, Value>

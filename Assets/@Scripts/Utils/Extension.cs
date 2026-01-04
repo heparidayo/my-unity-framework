@@ -1,9 +1,10 @@
+ï»¿using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
 public static class Extension
 {
-    // GameObject¿¡ UtilsÀÇ ¸Þ¼­µå¸¦ È®Àå ¸Þ¼­µå·Î Ãß°¡
+    // GameObjectï¿½ï¿½ Utilsï¿½ï¿½ ï¿½Þ¼ï¿½ï¿½å¸¦ È®ï¿½ï¿½ ï¿½Þ¼ï¿½ï¿½ï¿½ï¿½ ï¿½ß°ï¿½
 
     public static T GetOrAddComponent<T>(this GameObject go) where T : Component
     {
@@ -21,5 +22,17 @@ public static class Extension
         {
             GameObject.Destroy(child.gameObject);
         }
+    }
+
+    public static void SetLocallizedText(this TMP_Text tmpText, string templateID)
+    {
+        if (tmpText == null)
+        {
+            Debug.LogError("Extension.SetLocalizedText: TMP_Text is null.");
+            return;
+        }
+
+        tmpText.text = LocalizationManager.Instance.GetLocalizedText(templateID);
+        tmpText.font = LocalizationManager.Instance.CurrentFontAsset;
     }
 }

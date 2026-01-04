@@ -1,82 +1,82 @@
-# ?? Resource
+# Resource
 
-¸®¼Ò½º ·Îµù ¹× °ü¸® ½Ã½ºÅÛÀÔ´Ï´Ù.
+ë¦¬ì†ŒìŠ¤ ë¡œë”© ë° ê´€ë¦¬ ì‹œìŠ¤í…œì…ë‹ˆë‹¤.
 
-[¡ç ¸ŞÀÎÀ¸·Î µ¹¾Æ°¡±â](./README.md)
+[ë©”ì¸ìœ¼ë¡œ ëŒì•„ê°€ê¸°](./README.md)
 
 ---
 
-## °³¿ä
+## ê°œìš”
 
 ```
-IResourceLoader (ÀÎÅÍÆäÀÌ½º)
-¦¦¦¡¦¡ ResourcesLoader (Resources Æú´õ ±â¹İ ±¸Çö)
+IResourceLoader (ì¸í„°í˜ì´ìŠ¤)
+â””â”€â”€ ResourcesLoader (Resources í´ë” ê¸°ë°˜ êµ¬í˜„)
 
-ResourceManager (½Ì±ÛÅæ)
-¦¦¦¡¦¡ ³»ºÎÀûÀ¸·Î IResourceLoader »ç¿ë
+ResourceManager (ì‹±ê¸€í†¤)
+â””â”€â”€ ë‚´ë¶€ì ìœ¼ë¡œ IResourceLoader ì‚¬ìš©
 ```
 
 ---
 
 ## IResourceLoader
 
-¸®¼Ò½º ·Î´õÀÇ ±â´ÉÀ» Á¤ÀÇÇÏ´Â ÀÎÅÍÆäÀÌ½ºÀÔ´Ï´Ù.
+ë¦¬ì†ŒìŠ¤ ë¡œë”ì˜ ê¸°ëŠ¥ì„ ì •ì˜í•˜ëŠ” ì¸í„°í˜ì´ìŠ¤ì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/Managers/ResourceManager.cs`
+> `Assets/@Scripts/Managers/ResourceManager.cs`
 
-| ¸Ş¼­µå | ¼³¸í |
+| ë©”ì„œë“œ | ì„¤ëª… |
 |--------|------|
-| `LoadAll(onProgress, onComplete)` | ¸ğµç ¸®¼Ò½º¸¦ ¸Ş¸ğ¸®·Î ·Îµå |
-| `Get<T>(key)` | ¸Ş¸ğ¸®¿¡ ·ÎµåµÈ ¸®¼Ò½º ÂüÁ¶ ¹İÈ¯ |
-| `Instantiate(key, parent)` | ÇÁ¸®ÆÕÀ» ¾À¿¡ ÀÎ½ºÅÏ½ºÈ­ |
-| `ReleaseAll()` | ¸ğµç ¸®¼Ò½º¸¦ ¸Ş¸ğ¸®¿¡¼­ ÇØÁ¦ |
+| `LoadAll(onProgress, onComplete)` | ëª¨ë“  ë¦¬ì†ŒìŠ¤ë¥¼ ë©”ëª¨ë¦¬ë¡œ ë¡œë“œ |
+| `Get<T>(key)` | ë©”ëª¨ë¦¬ì— ë¡œë“œëœ ë¦¬ì†ŒìŠ¤ ì°¸ì¡° ë°˜í™˜ |
+| `Instantiate(key, parent)` | í”„ë¦¬íŒ¹ì„ ì”¬ì— ì¸ìŠ¤í„´ìŠ¤í™” |
+| `ReleaseAll()` | ëª¨ë“  ë¦¬ì†ŒìŠ¤ë¥¼ ë©”ëª¨ë¦¬ì—ì„œ í•´ì œ |
 
-### È®Àå Æ÷ÀÎÆ®
+### í™•ì¥ í¬ì¸íŠ¸
 
-´Ù¸¥ ¸®¼Ò½º ½Ã½ºÅÛ(Addressables µî)À» »ç¿ëÇÏ·Á¸é `IResourceLoader`¸¦ ±¸ÇöÇÑ »õ Å¬·¡½º¸¦ ¸¸µé°í `ResourceManager`¿¡¼­ ±³Ã¼ÇÏ¸é µË´Ï´Ù.
+ë‹¤ë¥¸ ë¦¬ì†ŒìŠ¤ ì‹œìŠ¤í…œ(Addressables ë“±)ì„ ì‚¬ìš©í•˜ë ¤ë©´ `IResourceLoader`ë¥¼ êµ¬í˜„í•œ ìƒˆ í´ë˜ìŠ¤ë¥¼ ë§Œë“¤ê³  `ResourceManager`ì—ì„œ êµì²´í•˜ë©´ ë©ë‹ˆë‹¤.
 
 ```csharp
-// ResourceManager.cs ³»ºÎ
-IResourceLoader _loader = new ResourcesLoader();      // ±âº»
-// IResourceLoader _loader = new AddressablesLoader(); // Addressables »ç¿ë ½Ã
+// ResourceManager.cs ë‚´ë¶€
+IResourceLoader _loader = new ResourcesLoader();      // ê¸°ë³¸
+// IResourceLoader _loader = new AddressablesLoader(); // Addressables ì‚¬ìš© ì‹œ
 ```
 
 ---
 
 ## ResourceManager
 
-¸®¼Ò½º Á¢±ÙÀ» À§ÇÑ ½Ì±ÛÅæ ¸Å´ÏÀúÀÔ´Ï´Ù.
+ë¦¬ì†ŒìŠ¤ ì ‘ê·¼ì„ ìœ„í•œ ì‹±ê¸€í†¤ ë§¤ë‹ˆì €ì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/Managers/ResourceManager.cs`
+> `Assets/@Scripts/Managers/ResourceManager.cs`
 
-### ¸Ş¼­µå
+### ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
+| ë©”ì„œë“œ | ë°˜í™˜ | ì„¤ëª… |
 |--------|------|------|
-| `LoadAll(onProgress, onComplete)` | `void` | ¸ğµç ¸®¼Ò½º¸¦ ¸Ş¸ğ¸®·Î ·Îµå |
-| `Get<T>(key)` | `T` | ¸Ş¸ğ¸®¿¡ ·ÎµåµÈ ¸®¼Ò½º ÂüÁ¶ ¹İÈ¯ |
-| `Instantiate(key, parent)` | `GameObject` | ÇÁ¸®ÆÕÀ» ¾À¿¡ ¹èÄ¡ |
-| `ReleaseAll()` | `void` | ¸ğµç ¸®¼Ò½º¸¦ ¸Ş¸ğ¸®¿¡¼­ ÇØÁ¦ |
+| `LoadAll(onProgress, onComplete)` | `void` | ëª¨ë“  ë¦¬ì†ŒìŠ¤ë¥¼ ë©”ëª¨ë¦¬ë¡œ ë¡œë“œ |
+| `Get<T>(key)` | `T` | ë©”ëª¨ë¦¬ì— ë¡œë“œëœ ë¦¬ì†ŒìŠ¤ ì°¸ì¡° ë°˜í™˜ |
+| `Instantiate(key, parent)` | `GameObject` | í”„ë¦¬íŒ¹ì„ ì”¬ì— ë°°ì¹˜ |
+| `ReleaseAll()` | `void` | ëª¨ë“  ë¦¬ì†ŒìŠ¤ë¥¼ ë©”ëª¨ë¦¬ì—ì„œ í•´ì œ |
 
-### »ç¿ë ¿¹½Ã
+### ì‚¬ìš© ì˜ˆì‹œ
 
 ```csharp
-// 1. ¸®¼Ò½º ·Îµå (º¸Åë LoadingScene¿¡¼­ È£Ãâ)
+// 1. ë¦¬ì†ŒìŠ¤ ë¡œë“œ (ë³´í†µ LoadingSceneì—ì„œ í˜¸ì¶œ)
 ResourceManager.Instance.LoadAll(
     onProgress: (progress) => Debug.Log($"Loading: {progress * 100}%"),
     onComplete: () => Debug.Log("Complete!")
 );
 
-// 2. ¸®¼Ò½º ÂüÁ¶ °¡Á®¿À±â
+// 2. ë¦¬ì†ŒìŠ¤ ì°¸ì¡° ê°€ì ¸ì˜¤ê¸°
 GameObject prefab = ResourceManager.Instance.Get<GameObject>("Player");
 TextAsset json = ResourceManager.Instance.Get<TextAsset>("ItemData");
 Sprite icon = ResourceManager.Instance.Get<Sprite>("ItemIcon");
 
-// 3. ÇÁ¸®ÆÕ ÀÎ½ºÅÏ½ºÈ­
+// 3. í”„ë¦¬íŒ¹ ì¸ìŠ¤í„´ìŠ¤í™”
 GameObject player = ResourceManager.Instance.Instantiate("Player");
 GameObject ui = ResourceManager.Instance.Instantiate("UI_Popup", parentTransform);
 
-// 4. ¸®¼Ò½º ÇØÁ¦ (¾À ÀüÈ¯ ½Ã)
+// 4. ë¦¬ì†ŒìŠ¤ í•´ì œ (ì”¬ ì „í™˜ ì‹œ)
 ResourceManager.Instance.ReleaseAll();
 ```
 
@@ -84,56 +84,56 @@ ResourceManager.Instance.ReleaseAll();
 
 ## ResourcesLoader
 
-`Resources` Æú´õ ±â¹İÀÇ ½ÇÁ¦ ±¸ÇöÃ¼ÀÔ´Ï´Ù.
+`Resources` í´ë” ê¸°ë°˜ì˜ ì‹¤ì œ êµ¬í˜„ì²´ì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/Managers/ResourceManager.cs`
+> `Assets/@Scripts/Managers/ResourceManager.cs`
 
-### Æ¯Â¡
+### íŠ¹ì§•
 
-- `_resources` µñ¼Å³Ê¸®¿¡ ·ÎµåµÈ ¸®¼Ò½º Ä³½Ì
-- Å° Çü½Ä: `{¸®¼Ò½ºÀÌ¸§}_{Å¸ÀÔÀÌ¸§}`
-- ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ®µµ °Ë»ö °¡´É
+- `_resources` ë”•ì…”ë„ˆë¦¬ì— ë¡œë“œëœ ë¦¬ì†ŒìŠ¤ ìºì‹±
+- í‚¤ í˜•ì‹: `{ë¦¬ì†ŒìŠ¤ì´ë¦„}_{íƒ€ì…ì´ë¦„}`
+- ë¹„í™œì„±í™”ëœ ì˜¤ë¸Œì íŠ¸ë„ ê²€ìƒ‰ ê°€ëŠ¥
 
-### ·Îµå °æ·Î
+### ë¡œë“œ ê²½ë¡œ
 
 ```csharp
 List<string> paths = new List<string> { "Prefabs", "Data/JsonData" };
 ```
 
-»õ·Î¿î ¸®¼Ò½º Æú´õ¸¦ Ãß°¡ÇÏ·Á¸é `LoadAll()` ¸Ş¼­µåÀÇ `paths` ¸®½ºÆ®¿¡ °æ·Î¸¦ Ãß°¡ÇÏ¼¼¿ä.
+ìƒˆë¡œìš´ ë¦¬ì†ŒìŠ¤ í´ë”ë¥¼ ì¶”ê°€í•˜ë ¤ë©´ `LoadAll()` ë©”ì„œë“œì˜ `paths` ë¦¬ìŠ¤íŠ¸ì— ê²½ë¡œë¥¼ ì¶”ê°€í•˜ì„¸ìš”.
 
 ---
 
-## Resources Æú´õ ±¸Á¶
+## Resources í´ë” êµ¬ì¡°
 
 ```
 Assets/Resources/
-¦§¦¡¦¡ Prefabs/
-¦¢   ¦§¦¡¦¡ Player.prefab
-¦¢   ¦§¦¡¦¡ UI_DevScene.prefab
-¦¢   ¦§¦¡¦¡ UI_InventoryPopup.prefab
-¦¢   ¦¦¦¡¦¡ EventSystem.prefab
-¦¦¦¡¦¡ Data/
-    ¦¦¦¡¦¡ JsonData/
-        ¦¦¦¡¦¡ ItemData.json
+â”œâ”€â”€ Prefabs/
+â”‚   â”œâ”€â”€ Player.prefab
+â”‚   â”œâ”€â”€ UI_DevScene.prefab
+â”‚   â”œâ”€â”€ UI_InventoryPopup.prefab
+â”‚   â””â”€â”€ EventSystem.prefab
+â””â”€â”€ Data/
+    â””â”€â”€ JsonData/
+        â””â”€â”€ ItemData.json
 ```
 
 ---
 
-## ÁÖÀÇ»çÇ×
+## ì£¼ì˜ì‚¬í•­
 
-1. **ÇÁ¸®ÆÕ ÀÌ¸§ = ÄÚµå¿¡¼­ »ç¿ëÇÏ´Â Å°**
+1. **í”„ë¦¬íŒ¹ ì´ë¦„ = ì½”ë“œì—ì„œ ì‚¬ìš©í•˜ëŠ” í‚¤**
    ```csharp
-   // Player.prefab ¡æ "Player"
+   // Player.prefab -> "Player"
    ResourceManager.Instance.Instantiate("Player");
    ```
 
-2. **Å¸ÀÔº°·Î °°Àº ÀÌ¸§ »ç¿ë °¡´É**
+2. **íƒ€ì…ë³„ë¡œ ê°™ì€ ì´ë¦„ ì‚¬ìš© ê°€ëŠ¥**
    ```csharp
-   // Player.prefab°ú Player.png°¡ ÀÖ¾îµµ ±¸ºĞµÊ
+   // Player.prefabê³¼ Player.pngê°€ ìˆì–´ë„ êµ¬ë¶„ë¨
    var prefab = ResourceManager.Instance.Get<GameObject>("Player");
    var sprite = ResourceManager.Instance.Get<Sprite>("Player");
    ```
 
-3. **LoadAll ÀÌÈÄ¿¡ Get/Instantiate »ç¿ë**
-   - `LoadAll()`ÀÌ ¿Ï·áµÇ±â Àü¿¡ ¸®¼Ò½º¸¦ »ç¿ëÇÏ¸é null ¹İÈ¯
+3. **LoadAll ì´í›„ì— Get/Instantiate ì‚¬ìš©**
+   - `LoadAll()`ì´ ì™„ë£Œë˜ê¸° ì „ì— ë¦¬ì†ŒìŠ¤ë¥¼ ì‚¬ìš©í•˜ë©´ null ë°˜í™˜

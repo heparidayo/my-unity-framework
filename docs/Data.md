@@ -1,112 +1,162 @@
-# ?? Data
+# Data
 
-JSON µ¥ÀÌÅÍ °ü¸® ½Ã½ºÅÛÀÔ´Ï´Ù.
+JSON ë°ì´í„° ë° ScriptableObject Config ê´€ë¦¬ ì‹œìŠ¤í…œì…ë‹ˆë‹¤.
 
-[¡ç ¸ŞÀÎÀ¸·Î µ¹¾Æ°¡±â](./README.md)
-
----
-
-## °³¿ä
-
-### µ¥ÀÌÅÍ Èå¸§
-
-```
-Excel/CSV ¡æ DataTransformer ¡æ JSON ¡æ DataManager ¡æ Dictionary
-```
-
-### Å¬·¡½º ±¸Á¶
-
-```
-IValidate (°ËÁõ ÀÎÅÍÆäÀÌ½º)
-¦¦¦¡¦¡ IDataLoader<Key, Value> (·Î´õ ÀÎÅÍÆäÀÌ½º)
-    ¦¦¦¡¦¡ ItemDataLoader (½ÇÁ¦ ±¸Çö)
-
-DataManager (½Ì±ÛÅæ)
-¦¦¦¡¦¡ Dictionary<int, ItemData> ItemDict
-```
+[ë©”ì¸ìœ¼ë¡œ ëŒì•„ê°€ê¸°](./README.md)
 
 ---
 
-## ÀÎÅÍÆäÀÌ½º
+## ê°œìš”
 
-### IValidate
+### ë°ì´í„° íƒ€ì…
 
-µ¥ÀÌÅÍ °ËÁõÀ» À§ÇÑ ÀÎÅÍÆäÀÌ½ºÀÔ´Ï´Ù.
+| íƒ€ì… | ìš©ë„ | ì˜ˆì‹œ |
+|------|------|------|
+| JSON Data | ëŒ€ëŸ‰ì˜ ê²Œì„ ë°ì´í„° | ì•„ì´í…œ, ëª¬ìŠ¤í„°, í…ìŠ¤íŠ¸ |
+| ScriptableObject Config | ê²Œì„ ì„¤ì •ê°’ | ì´ˆê¸° ê³¨ë“œ, í°íŠ¸ ì„¤ì • |
 
-> ?? `Assets/@Scripts/Managers/DataManager.cs`
+### ë°ì´í„° íë¦„
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
-|--------|------|------|
-| `Validate()` | `bool` | µ¥ÀÌÅÍ À¯È¿¼º °ËÁõ |
+```
+JSON Data:
+Excel/CSV -> DataTransformer -> JSON -> DataManager -> Dictionary
 
-### IDataLoader\<Key, Value\>
-
-µ¥ÀÌÅÍ ·Î´õÀÇ ±â´ÉÀ» Á¤ÀÇÇÕ´Ï´Ù. `IValidate`¸¦ »ó¼ÓÇÕ´Ï´Ù.
-
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
-|--------|------|------|
-| `MakeDict()` | `Dictionary<Key, Value>` | ¸®½ºÆ®¸¦ Dictionary·Î º¯È¯ |
+Config:
+Unity Inspector -> ScriptableObject -> DataManager
+```
 
 ---
 
 ## DataManager
 
-°ÔÀÓ µ¥ÀÌÅÍ¸¦ °ü¸®ÇÏ´Â ½Ì±ÛÅæ ¸Å´ÏÀúÀÔ´Ï´Ù.
+ê²Œì„ ë°ì´í„°ë¥¼ ê´€ë¦¬í•˜ëŠ” ì‹±ê¸€í†¤ ë§¤ë‹ˆì €ì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/Managers/DataManager.cs`
+> `Assets/@Scripts/Managers/DataManager.cs`
 
-### ¼Ó¼º
+### ì†ì„±
 
-| ¼Ó¼º | Å¸ÀÔ | ¼³¸í |
+| ì†ì„± | íƒ€ì… | ì„¤ëª… |
 |------|------|------|
-| `ItemDict` | `Dictionary<int, ItemData>` | ¾ÆÀÌÅÛ µ¥ÀÌÅÍ |
+| `GameConfig` | `GameConfig` | ê²Œì„ ì„¤ì • |
+| `LocalizationConfig` | `LocalizationConfig` | ë‹¤êµ­ì–´ ì„¤ì • |
+| `ItemDict` | `Dictionary<int, ItemData>` | ì•„ì´í…œ ë°ì´í„° |
+| `TextDict` | `Dictionary<string, TextData>` | í…ìŠ¤íŠ¸ ë°ì´í„° |
 
-### ¸Ş¼­µå
+### ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
-|--------|------|------|
-| `LoadData()` | `void` | JSON µ¥ÀÌÅÍ ·Îµå ¹× °ËÁõ |
+| ë©”ì„œë“œ | ì„¤ëª… |
+|--------|------|
+| `LoadData()` | ëª¨ë“  ë°ì´í„° ë¡œë“œ ë° ê²€ì¦ |
 
-### »ç¿ë ¿¹½Ã
+### ì‚¬ìš© ì˜ˆì‹œ
 
 ```csharp
-// µ¥ÀÌÅÍ ·Îµå (LoadingScene¿¡¼­ ¸®¼Ò½º ·Îµå ÈÄ È£Ãâ)
+// ë°ì´í„° ë¡œë“œ (LoadingSceneì—ì„œ)
 DataManager.Instance.LoadData();
 
-// µ¥ÀÌÅÍ »ç¿ë
-foreach (var item in DataManager.Instance.ItemDict.Values)
-{
-    Debug.Log($"ID: {item.TemplateID}, Name: {item.NameTextID}");
-}
+// JSON ë°ì´í„° ì‚¬ìš©
+var item = DataManager.Instance.ItemDict[1001];
+var text = DataManager.Instance.TextDict["HELLO"];
 
-// Æ¯Á¤ ¾ÆÀÌÅÛ Á¶È¸
-var sword = DataManager.Instance.ItemDict[1001];
+// Config ì‚¬ìš©
+int initialGold = DataManager.Instance.GameConfig.InitialGold;
 ```
 
 ---
 
-## DataTransformer
+## ScriptableObject Config
 
-CSV ÆÄÀÏÀ» JSONÀ¸·Î º¯È¯ÇÏ´Â ¿¡µğÅÍ µµ±¸ÀÔ´Ï´Ù.
+### GameConfig
 
-> ?? `Assets/@Scripts/Editor/DataTransformer.cs`
+ê²Œì„ ì´ˆê¸°ê°’ì„ ì„¤ì •í•˜ëŠ” ScriptableObjectì…ë‹ˆë‹¤.
 
-| ±â´É | ´ÜÃàÅ° | ¸Ş´º |
-|------|--------|------|
-| CSV ¡æ JSON º¯È¯ | `Ctrl+Shift+K` | `Tools > ParseExcel` |
+> `Assets/@Scripts/Config/GameConfig.cs`
+
+```csharp
+[CreateAssetMenu(fileName = "GameConfig", menuName = "Config/GameConfig")]
+public class GameConfig : ScriptableObject
+{
+    [Header("Game Settings")]
+    
+    [Min(500)]
+    [SerializeField]
+    private int initialGold = 1000;
+
+    [Range(1, 20)]
+    [SerializeField]
+    private int initialLevel = 1;
+
+    public int InitialGold => initialGold;
+    public int InitialLevel => initialLevel;
+}
+```
+
+#### ìƒì„± ë°©ë²•
+
+1. Project ì°½ì—ì„œ ìš°í´ë¦­
+2. `Create > Config > GameConfig`
+3. Inspectorì—ì„œ ê°’ ì„¤ì •
+
+### LocalizationConfig
+
+ì–¸ì–´ë³„ í°íŠ¸ë¥¼ ì„¤ì •í•˜ëŠ” ScriptableObjectì…ë‹ˆë‹¤.
+
+> `Assets/@Scripts/Config/LocalizationConfig.cs`
+
+```csharp
+[CreateAssetMenu(fileName = "LocalizationConfig", menuName = "Config/LocalizationConfig")]
+public class LocalizationConfig : ScriptableObject
+{
+    [SerializeField]
+    private List<FontAssetData> _fontAssets;
+
+    public TMP_FontAsset GetFontAsset(ELanguage language) { ... }
+}
+```
 
 ---
 
-## »õ µ¥ÀÌÅÍ Å¸ÀÔ Ãß°¡ ¹æ¹ı
+## JSON Data
 
-### 1. µ¥ÀÌÅÍ Å¬·¡½º Á¤ÀÇ
+### ì¸í„°í˜ì´ìŠ¤
 
-> ?? `Assets/@Scripts/Data/MonsterData.cs`
+#### IValidate
 
 ```csharp
-using System;
-using System.Collections.Generic;
+public interface IValidate
+{
+    bool Validate();
+}
+```
 
+#### IDataLoader<Key, Value>
+
+```csharp
+public interface IDataLoader<Key, Value> : IValidate
+{
+    Dictionary<Key, Value> MakeDict();
+}
+```
+
+### DataTransformer
+
+CSV íŒŒì¼ì„ JSONìœ¼ë¡œ ë³€í™˜í•˜ëŠ” ì—ë””í„° ë„êµ¬ì…ë‹ˆë‹¤.
+
+> `Assets/@Scripts/Editor/DataTransformer.cs`
+
+| ê¸°ëŠ¥ | ë‹¨ì¶•í‚¤ | ë©”ë‰´ |
+|------|--------|------|
+| CSV -> JSON ë³€í™˜ | `Ctrl+Shift+K` | `Tools > ParseExcel` |
+
+---
+
+## ìƒˆ JSON ë°ì´í„° ì¶”ê°€
+
+### 1. ë°ì´í„° í´ë˜ìŠ¤ ì •ì˜
+
+> `Assets/@Scripts/Data/MonsterData.cs`
+
+```csharp
 [Serializable]
 public class MonsterData
 {
@@ -131,130 +181,65 @@ public class MonsterDataLoader : IDataLoader<int, MonsterData>
 
     public bool Validate()
     {
-        // °ËÁõ ·ÎÁ÷ ±¸Çö
-        // ¿¹: ÂüÁ¶ÇÏ´Â ÇÁ¸®ÆÕÀÌ Á¸ÀçÇÏ´ÂÁö È®ÀÎ
         return true;
     }
 }
 ```
 
-### 2. DataManager¿¡ Dictionary Ãß°¡
+### 2. DataManagerì— Dictionary ì¶”ê°€
 
 ```csharp
-public class DataManager : Singleton<DataManager>
-{
-    // ...existing code...
-    
-    public Dictionary<int, MonsterData> MonsterDict { get; private set; }
+public Dictionary<int, MonsterData> MonsterDict { get; private set; }
 
-    public void LoadData()
-    {
-        ItemDict = LoadJson<ItemDataLoader, int, ItemData>("ItemData").MakeDict();
-        MonsterDict = LoadJson<MonsterDataLoader, int, MonsterData>("MonsterData").MakeDict();
-        
-        Validate();
-    }
+public void LoadData()
+{
+    // Config
+    GameConfig = LoadScriptableObject<GameConfig>("GameConfig");
+    LocalizationConfig = LoadScriptableObject<LocalizationConfig>("LocalizationConfig");
+
+    // JSON
+    TextDict = LoadJson<TextDataLoader, string, TextData>("TextData").MakeDict();
+    ItemDict = LoadJson<ItemDataLoader, int, ItemData>("ItemData").MakeDict();
+    MonsterDict = LoadJson<MonsterDataLoader, int, MonsterData>("MonsterData").MakeDict();
+
+    Validate();
 }
 ```
 
-### 3. DataTransformer¿¡ ÆÄ½Ì Ãß°¡
+### 3. CSV íŒŒì¼ ìƒì„±
 
-```csharp
-[MenuItem("Tools/ParseExcel %#K")]
-public static void ParseExcelDataToJson()
-{
-    ParseExcelDataToJson<ItemDataLoader, ItemData>("Item");
-    ParseExcelDataToJson<MonsterDataLoader, MonsterData>("Monster");
-    
-    Debug.Log("CSV to JSON º¯È¯ ¿Ï·á!");
-}
-```
-
-### 4. CSV ÆÄÀÏ »ı¼º
-
-> ?? `Assets/@ExcelData/MonsterData.csv`
+> `Assets/@ExcelData/MonsterData.csv`
 
 ```csv
 TemplateID,Name,HP,Attack
-1001,½½¶óÀÓ,100,10
-1002,°íºí¸°,200,25
-1003,¿ÀÅ©,500,50
+1001,ìŠ¬ë¼ì„,100,10
+1002,ê³ ë¸”ë¦°,200,25
 ```
 
-### 5. º¯È¯ ½ÇÇà
+### 4. ë³€í™˜ ì‹¤í–‰
 
-Unity ¿¡µğÅÍ¿¡¼­ `Tools > ParseExcel` ½ÇÇà (´ÜÃàÅ°: `Ctrl+Shift+K`)
+`Tools > ParseExcel` (Ctrl+Shift+K)
 
 ---
 
-## ÆÄÀÏ ±¸Á¶
+## íŒŒì¼ êµ¬ì¡°
 
 ```
 Assets/
-¦§¦¡¦¡ @ExcelData/
-¦¢   ¦§¦¡¦¡ ItemData.csv          # ¿øº» CSV
-¦¢   ¦¦¦¡¦¡ MonsterData.csv
-¦§¦¡¦¡ @Scripts/Data/
-¦¢   ¦§¦¡¦¡ ItemData.cs           # µ¥ÀÌÅÍ Å¬·¡½º + ·Î´õ
-¦¢   ¦¦¦¡¦¡ MonsterData.cs
-¦¦¦¡¦¡ Resources/Data/JsonData/
-    ¦§¦¡¦¡ ItemData.json         # º¯È¯µÈ JSON
-    ¦¦¦¡¦¡ MonsterData.json
-```
-
----
-
-## JSON Çü½Ä ¿¹½Ã
-
-```json
-{
-    "items": [
-        {
-            "TemplateID": 1001,
-            "ItemType": 1,
-            "NameTextID": "ITEM_SWORD",
-            "DescriptionTextID": "ITEM_SWORD_DESC",
-            "IconImageID": "icon_sword",
-            "PrefabNameID": "Sword"
-        },
-        {
-            "TemplateID": 1002,
-            "ItemType": 2,
-            "NameTextID": "ITEM_SHIELD",
-            ...
-        }
-    ]
-}
-```
-
----
-
-## Validate È°¿ë
-
-`Validate()` ¸Ş¼­µå¸¦ È°¿ëÇÏ¿© ºôµå Àü µ¥ÀÌÅÍ ¿À·ù¸¦ °¨ÁöÇÒ ¼ö ÀÖ½À´Ï´Ù.
-
-```csharp
-public bool Validate()
-{
-    bool success = true;
-    
-    foreach (var item in items)
-    {
-        // ÇÁ¸®ÆÕ Á¸Àç È®ÀÎ
-        if (ResourceManager.Instance.Get<GameObject>(item.PrefabNameID) == null)
-        {
-            Debug.LogError($"ÇÁ¸®ÆÕÀ» Ã£À» ¼ö ¾øÀ½: {item.PrefabNameID}");
-            success = false;
-        }
-        
-        // ¾ÆÀÌÄÜ Á¸Àç È®ÀÎ
-        if (ResourceManager.Instance.Get<Sprite>(item.IconImageID) == null)
-        {
-            Debug.LogError($"¾ÆÀÌÄÜÀ» Ã£À» ¼ö ¾øÀ½: {item.IconImageID}");
-            success = false;
-        }
-    }
-    
-    return success;
-}
-```
+â”œâ”€â”€ @ExcelData/
+â”‚   â”œâ”€â”€ ItemData.csv
+â”‚   â””â”€â”€ TextData.csv
+â”œâ”€â”€ @Scripts/
+â”‚   â”œâ”€â”€ Config/
+â”‚   â”‚   â”œâ”€â”€ GameConfig.cs
+â”‚   â”‚   â””â”€â”€ LocalizationConfig.cs
+â”‚   â””â”€â”€ Data/
+â”‚       â”œâ”€â”€ ItemData.cs
+â”‚       â””â”€â”€ TextData.cs
+â””â”€â”€ Resources/
+    â”œâ”€â”€ Config/
+    â”‚   â”œâ”€â”€ GameConfig.asset
+    â”‚   â””â”€â”€ LocalizationConfig.asset
+    â””â”€â”€ Data/JsonData/
+        â”œâ”€â”€ ItemData.json
+        â””â”€â”€ TextData.json

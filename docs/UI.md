@@ -1,130 +1,130 @@
-# ??? UI
+# UI
 
-UI °ü¸® ½Ã½ºÅÛÀÔ´Ï´Ù. Reflection ±â¹İ ÀÚµ¿ ¹ÙÀÎµùÀ» Áö¿øÇÕ´Ï´Ù.
+UI ê´€ë¦¬ ì‹œìŠ¤í…œì…ë‹ˆë‹¤. Reflection ê¸°ë°˜ ìë™ ë°”ì¸ë”©ì„ ì§€ì›í•©ë‹ˆë‹¤.
 
-[¡ç ¸ŞÀÎÀ¸·Î µ¹¾Æ°¡±â](./README.md)
+[ë©”ì¸ìœ¼ë¡œ ëŒì•„ê°€ê¸°](./README.md)
 
 ---
 
-## °³¿ä
+## ê°œìš”
 
-### UI °èÃş ±¸Á¶
+### UI ê³„ì¸µ êµ¬ì¡°
 
 ```
 @UI_Root
-¦§¦¡¦¡ UI_Scene (¾À´ç 1°³)
-¦¢   ¦¦¦¡¦¡ UI_DevScene
-¦¦¦¡¦¡ @PopupRoot
-    ¦§¦¡¦¡ UI_InventoryPopup (sortingOrder: 101)
-    ¦¢   ¦¦¦¡¦¡ UI_InventoryPopup_Item (¿©·¯ °³)
-    ¦¦¦¡¦¡ UI_DetailPopup (sortingOrder: 102)
+â”œâ”€â”€ UI_Scene (ì”¬ë‹¹ 1ê°œ)
+â”‚   â””â”€â”€ UI_DevScene
+â””â”€â”€ @PopupRoot
+    â”œâ”€â”€ UI_InventoryPopup (sortingOrder: 101)
+    â”‚   â””â”€â”€ UI_InventoryPopup_Item (ì—¬ëŸ¬ ê°œ)
+    â””â”€â”€ UI_DetailPopup (sortingOrder: 102)
 ```
 
-### Å¬·¡½º »ó¼Ó ±¸Á¶
+### í´ë˜ìŠ¤ ìƒì† êµ¬ì¡°
 
 ```
-UI_Base (ÃÖ»óÀ§ º£ÀÌ½º)
-¦§¦¡¦¡ UI_Scene (¾À UI)
-¦¢   ¦¦¦¡¦¡ UI_DevScene
-¦§¦¡¦¡ UI_Popup (ÆË¾÷ UI)
-¦¢   ¦§¦¡¦¡ UI_InventoryPopup
-¦¢   ¦¦¦¡¦¡ UI_DetailPopup
-¦¦¦¡¦¡ UI_InventoryPopup_Item (¼­ºê ¾ÆÀÌÅÛ)
+UI_Base (ìµœìƒìœ„ ë² ì´ìŠ¤)
+â”œâ”€â”€ UI_Scene (ì”¬ UI)
+â”‚   â””â”€â”€ UI_DevScene
+â”œâ”€â”€ UI_Popup (íŒì—… UI)
+â”‚   â”œâ”€â”€ UI_InventoryPopup
+â”‚   â””â”€â”€ UI_DetailPopup
+â””â”€â”€ UI_InventoryPopup_Item (ì„œë¸Œ ì•„ì´í…œ)
 ```
 
 ---
 
 ## UI_Base
 
-¸ğµç UIÀÇ ÃÖ»óÀ§ º£ÀÌ½º Å¬·¡½ºÀÔ´Ï´Ù. **Reflection ±â¹İ ÀÚµ¿ ¹ÙÀÎµù**À» Á¦°øÇÕ´Ï´Ù.
+ëª¨ë“  UIì˜ ìµœìƒìœ„ ë² ì´ìŠ¤ í´ë˜ìŠ¤ì…ë‹ˆë‹¤. Reflection ê¸°ë°˜ ìë™ ë°”ì¸ë”©ì„ ì œê³µí•©ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/UI/UI_Base.cs`
+> `Assets/@Scripts/UI/UI_Base.cs`
 
-### Bind ¸Ş¼­µå
+### Bind ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¼³¸í |
+| ë©”ì„œë“œ | ì„¤ëª… |
 |--------|------|
-| `BindObjects(Type)` | GameObject ¹ÙÀÎµù |
-| `BindImages(Type)` | Image ÄÄÆ÷³ÍÆ® ¹ÙÀÎµù |
-| `BindTexts(Type)` | TMP_Text ÄÄÆ÷³ÍÆ® ¹ÙÀÎµù |
-| `BindButtons(Type)` | Button ÄÄÆ÷³ÍÆ® ¹ÙÀÎµù |
+| `BindObjects(Type)` | GameObject ë°”ì¸ë”© |
+| `BindImages(Type)` | Image ì»´í¬ë„ŒíŠ¸ ë°”ì¸ë”© |
+| `BindTexts(Type)` | TMP_Text ì»´í¬ë„ŒíŠ¸ ë°”ì¸ë”© |
+| `BindButtons(Type)` | Button ì»´í¬ë„ŒíŠ¸ ë°”ì¸ë”© |
 
-### Get ¸Ş¼­µå
+### Get ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
+| ë©”ì„œë“œ | ë°˜í™˜ | ì„¤ëª… |
 |--------|------|------|
-| `GetObject(int)` | `GameObject` | ¹ÙÀÎµùµÈ GameObject |
-| `GetImage(int)` | `Image` | ¹ÙÀÎµùµÈ Image |
-| `GetText(int)` | `TMP_Text` | ¹ÙÀÎµùµÈ TMP_Text |
-| `GetButton(int)` | `Button` | ¹ÙÀÎµùµÈ Button |
+| `GetObject(int)` | `GameObject` | ë°”ì¸ë”©ëœ GameObject |
+| `GetImage(int)` | `Image` | ë°”ì¸ë”©ëœ Image |
+| `GetText(int)` | `TMP_Text` | ë°”ì¸ë”©ëœ TMP_Text |
+| `GetButton(int)` | `Button` | ë°”ì¸ë”©ëœ Button |
 
-### ¹ÙÀÎµù ¿ø¸®
+### ë°”ì¸ë”© ì›ë¦¬
 
 ```
-1. enum¿¡ Á¤ÀÇµÈ ÀÌ¸§µéÀ» ReflectionÀ¸·Î ÃßÃâ
-2. ÇØ´ç ÀÌ¸§°ú ÀÏÄ¡ÇÏ´Â ÀÚ½Ä ¿ÀºêÁ§Æ®¸¦ ÀÚµ¿À¸·Î Ã£¾Æ ¹ÙÀÎµù
-3. Dictionary¿¡ Å¸ÀÔº°·Î ÀúÀåÇÏ¿© ºü¸¥ Á¢±Ù °¡´É
+1. enumì— ì •ì˜ëœ ì´ë¦„ë“¤ì„ Reflectionìœ¼ë¡œ ì¶”ì¶œ
+2. í•´ë‹¹ ì´ë¦„ê³¼ ì¼ì¹˜í•˜ëŠ” ìì‹ ì˜¤ë¸Œì íŠ¸ë¥¼ ìë™ìœ¼ë¡œ ì°¾ì•„ ë°”ì¸ë”©
+3. Dictionaryì— íƒ€ì…ë³„ë¡œ ì €ì¥í•˜ì—¬ ë¹ ë¥¸ ì ‘ê·¼ ê°€ëŠ¥
 ```
 
-### Æ¯Â¡
+### íŠ¹ì§•
 
-- `Awake()`¿¡¼­ EventSystem ÀÚµ¿ »ı¼º (¹öÆ° ¸ÔÅë ¹æÁö)
-- ºñÈ°¼ºÈ­µÈ ¿ÀºêÁ§Æ®µµ °Ë»ö °¡´É
+- `Awake()`ì—ì„œ EventSystem ìë™ ìƒì„± (ë²„íŠ¼ ë¨¹í†µ ë°©ì§€)
+- ë¹„í™œì„±í™”ëœ ì˜¤ë¸Œì íŠ¸ë„ ê²€ìƒ‰ ê°€ëŠ¥
 
 ---
 
 ## UIManager
 
-UI¸¦ °ü¸®ÇÏ´Â ½Ì±ÛÅæ ¸Å´ÏÀúÀÔ´Ï´Ù.
+UIë¥¼ ê´€ë¦¬í•˜ëŠ” ì‹±ê¸€í†¤ ë§¤ë‹ˆì €ì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/Managers/UIManager.cs`
+> `Assets/@Scripts/Managers/UIManager.cs`
 
-### ¼Ó¼º
+### ì†ì„±
 
-| ¼Ó¼º | Å¸ÀÔ | ¼³¸í |
+| ì†ì„± | íƒ€ì… | ì„¤ëª… |
 |------|------|------|
-| `Root` | `Transform` | UI ÃÖ»óÀ§ (`@UI_Root`) |
-| `PopupRoot` | `Transform` | ÆË¾÷ ÄÁÅ×ÀÌ³Ê (`@PopupRoot`) |
-| `SceneUI` | `UI_Scene` | ÇöÀç ¾À UI |
+| `Root` | `Transform` | UI ìµœìƒìœ„ (`@UI_Root`) |
+| `PopupRoot` | `Transform` | íŒì—… ì»¨í…Œì´ë„ˆ (`@PopupRoot`) |
+| `SceneUI` | `UI_Scene` | í˜„ì¬ ì”¬ UI |
 
-### Scene UI ¸Ş¼­µå
+### Scene UI ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
+| ë©”ì„œë“œ | ë°˜í™˜ | ì„¤ëª… |
 |--------|------|------|
-| `ShowSceneUI<T>(name)` | `T` | Scene UI Ç¥½Ã |
+| `ShowSceneUI<T>(name)` | `T` | Scene UI í‘œì‹œ |
 
-### Popup UI ¸Ş¼­µå
+### Popup UI ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
+| ë©”ì„œë“œ | ë°˜í™˜ | ì„¤ëª… |
 |--------|------|------|
-| `ShowPopupUI<T>(name)` | `T` | Popup UI Ç¥½Ã (Stack¿¡ Ãß°¡) |
-| `GetLastPopupUI<T>()` | `T` | ÃÖ»óÀ§ ÆË¾÷ ¹İÈ¯ |
-| `ClosePopupUI()` | `void` | ÃÖ»óÀ§ ÆË¾÷ ´İ±â |
-| `CloseAllPopupUI()` | `void` | ¸ğµç ÆË¾÷ ´İ±â |
+| `ShowPopupUI<T>(name)` | `T` | Popup UI í‘œì‹œ (Stackì— ì¶”ê°€) |
+| `GetLastPopupUI<T>()` | `T` | ìµœìƒìœ„ íŒì—… ë°˜í™˜ |
+| `ClosePopupUI()` | `void` | ìµœìƒìœ„ íŒì—… ë‹«ê¸° |
+| `CloseAllPopupUI()` | `void` | ëª¨ë“  íŒì—… ë‹«ê¸° |
 
-### ÀÏ¹İ UI ¸Ş¼­µå
+### ì¼ë°˜ UI ë©”ì„œë“œ
 
-| ¸Ş¼­µå | ¹İÈ¯ | ¼³¸í |
+| ë©”ì„œë“œ | ë°˜í™˜ | ì„¤ëª… |
 |--------|------|------|
-| `ShowUI<T>(name)` | `T` | ÀÏ¹İ UI »ı¼º (¼­ºê ¾ÆÀÌÅÛ¿ë) |
-| `Clear()` | `void` | ¸ğµç UI Á¤¸® |
+| `ShowUI<T>(name)` | `T` | ì¼ë°˜ UI ìƒì„± (ì„œë¸Œ ì•„ì´í…œìš©) |
+| `Clear()` | `void` | ëª¨ë“  UI ì •ë¦¬ |
 
 ---
 
 ## Scene UI
 
-¾À´ç 1°³¸¸ Á¸ÀçÇÏ´Â UIÀÔ´Ï´Ù.
+ì”¬ë‹¹ 1ê°œë§Œ ì¡´ì¬í•˜ëŠ” UIì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/UI/Scene/UI_Scene.cs`
+> `Assets/@Scripts/UI/Scene/UI_Scene.cs`
 
-### »ç¿ë ¿¹½Ã
+### ì‚¬ìš© ì˜ˆì‹œ
 
 ```csharp
-// Scene¿¡¼­ È£Ãâ
+// Sceneì—ì„œ í˜¸ì¶œ
 UIManager.Instance.ShowSceneUI<UI_DevScene>();
 ```
 
-### ±¸Çö ¿¹½Ã
+### êµ¬í˜„ ì˜ˆì‹œ
 
 ```csharp
 public class UI_DevScene : UI_Scene
@@ -153,92 +153,38 @@ public class UI_DevScene : UI_Scene
 
 ## Popup UI
 
-Stack ±â¹İÀ¸·Î °ü¸®µÇ´Â ÆË¾÷ UIÀÔ´Ï´Ù.
+Stack ê¸°ë°˜ìœ¼ë¡œ ê´€ë¦¬ë˜ëŠ” íŒì—… UIì…ë‹ˆë‹¤.
 
-> ?? `Assets/@Scripts/UI/Popup/UI_Popup.cs`
+> `Assets/@Scripts/UI/Popup/UI_Popup.cs`
 
-### Æ¯Â¡
+### íŠ¹ì§•
 
-- **Stack ±â¹İ**: ¿­¸° ¼ø¼­´ë·Î ½×ÀÌ°í, ¿ª¼øÀ¸·Î ´İÈû
-- **Sorting Order ÀÚµ¿ °ü¸®**: »õ ÆË¾÷ÀÌ Ç×»ó À§¿¡ Ç¥½Ã
-- **¸Ş¸ğ¸® Ä³½Ì**: ÇÑ¹ø »ı¼ºµÈ ÆË¾÷Àº Dictionary¿¡ º¸°ü
-- **RequireComponent**: Canvas, CanvasScaler ÀÚµ¿ Ãß°¡
+- Stack ê¸°ë°˜: ì—´ë¦° ìˆœì„œëŒ€ë¡œ ìŒ“ì´ê³ , ì—­ìˆœìœ¼ë¡œ ë‹«í˜
+- Sorting Order ìë™ ê´€ë¦¬: ìƒˆ íŒì—…ì´ í•­ìƒ ìœ„ì— í‘œì‹œ
+- ë©”ëª¨ë¦¬ ìºì‹±: í•œë²ˆ ìƒì„±ëœ íŒì—…ì€ Dictionaryì— ë³´ê´€
+- RequireComponent: Canvas, CanvasScaler ìë™ ì¶”ê°€
 
-### »ç¿ë ¿¹½Ã
+### ì‚¬ìš© ì˜ˆì‹œ
 
 ```csharp
-// ÆË¾÷ ¿­±â
+// íŒì—… ì—´ê¸°
 UIManager.Instance.ShowPopupUI<UI_InventoryPopup>();
 UIManager.Instance.ShowPopupUI<UI_DetailPopup>();
 
-// ÃÖ»óÀ§ ÆË¾÷ ´İ±â
+// ìµœìƒìœ„ íŒì—… ë‹«ê¸°
 UIManager.Instance.ClosePopupUI();
 
-// ¸ğµç ÆË¾÷ ´İ±â
+// ëª¨ë“  íŒì—… ë‹«ê¸°
 UIManager.Instance.CloseAllPopupUI();
-```
-
-### ±¸Çö ¿¹½Ã
-
-```csharp
-public class UI_InventoryPopup : UI_Popup
-{
-    enum GameObjects { Content }
-    enum Buttons { DetailButton, CloseButton }
-    enum Images { BG }
-    enum Texts { DetailButtonText, CloseButtonText }
-
-    Transform _content;
-    List<UI_InventoryPopup_Item> _items = new List<UI_InventoryPopup_Item>();
-
-    protected override void Awake()
-    {
-        base.Awake();
-
-        BindObjects(typeof(GameObjects));
-        BindButtons(typeof(Buttons));
-        BindImages(typeof(Images));
-        BindTexts(typeof(Texts));
-
-        _content = GetObject((int)GameObjects.Content).transform;
-
-        // ´Ù¸¥ ÆË¾÷ ¿­±â
-        GetButton((int)Buttons.DetailButton).onClick.AddListener(() =>
-        {
-            UIManager.Instance.ShowPopupUI<UI_DetailPopup>();
-        });
-
-        // ÇöÀç ÆË¾÷ ´İ±â
-        GetButton((int)Buttons.CloseButton).onClick.AddListener(() =>
-        {
-            UIManager.Instance.ClosePopupUI();
-        });
-
-        SetInfo();
-    }
-
-    public void SetInfo()
-    {
-        _content.DestroyChildren();
-
-        for (int i = 0; i < 10; i++)
-        {
-            UI_InventoryPopup_Item item = UIManager.Instance.ShowUI<UI_InventoryPopup_Item>();
-            item.transform.SetParent(_content);
-            item.SetInfo(i);
-            _items.Add(item);
-        }
-    }
-}
 ```
 
 ---
 
 ## Sub Item UI
 
-ÆË¾÷ ³»ºÎÀÇ ¹İº¹µÇ´Â ¾ÆÀÌÅÛ UIÀÔ´Ï´Ù.
+íŒì—… ë‚´ë¶€ì˜ ë°˜ë³µë˜ëŠ” ì•„ì´í…œ UIì…ë‹ˆë‹¤.
 
-### ±¸Çö ¿¹½Ã
+### êµ¬í˜„ ì˜ˆì‹œ
 
 ```csharp
 public class UI_InventoryPopup_Item : UI_Base
@@ -276,72 +222,36 @@ public class UI_InventoryPopup_Item : UI_Base
 
 ---
 
-## UI ÇÁ¸®ÆÕ ±¸Á¶
+## ìƒˆ UI ì¶”ê°€ ê°€ì´ë“œ
 
-### Scene UI ÇÁ¸®ÆÕ
+### Scene UI ì¶”ê°€
 
-```
-UI_DevScene (Canvas)
-¦§¦¡¦¡ BG (Image)
-¦§¦¡¦¡ InfoButton (Button)
-¦¢   ¦¦¦¡¦¡ InfoButtonText (TMP_Text)
-¦¦¦¡¦¡ PlayerName (TMP_Text)
-```
+1. `UI_Scene`ì„ ìƒì†í•œ í´ë˜ìŠ¤ ìƒì„±
+2. í”„ë¦¬íŒ¹ ìƒì„± (ì´ë¦„ = í´ë˜ìŠ¤ëª…)
+3. Sceneì—ì„œ `ShowSceneUI<T>()` í˜¸ì¶œ
 
-### Popup UI ÇÁ¸®ÆÕ
+### Popup UI ì¶”ê°€
 
-```
-UI_InventoryPopup (Canvas + CanvasScaler)
-¦§¦¡¦¡ BG (Image)
-¦§¦¡¦¡ Content (Empty GameObject)
-¦¢   ¦¦¦¡¦¡ (UI_InventoryPopup_ItemµéÀÌ µ¿Àû Ãß°¡)
-¦§¦¡¦¡ DetailButton (Button)
-¦¢   ¦¦¦¡¦¡ DetailButtonText (TMP_Text)
-¦¦¦¡¦¡ CloseButton (Button)
-    ¦¦¦¡¦¡ CloseButtonText (TMP_Text)
-```
+1. `UI_Popup`ì„ ìƒì†í•œ í´ë˜ìŠ¤ ìƒì„±
+2. í”„ë¦¬íŒ¹ ìƒì„± (Canvas í•„ìˆ˜, ì´ë¦„ = í´ë˜ìŠ¤ëª…)
+3. `ShowPopupUI<T>()` í˜¸ì¶œ
+4. CloseButtonì— `ClosePopupUI()` ì—°ê²°
 
-### Sub Item ÇÁ¸®ÆÕ
+### Sub Item UI ì¶”ê°€
 
-```
-UI_InventoryPopup_Item
-¦§¦¡¦¡ UpgradeButton (Button)
-¦¢   ¦¦¦¡¦¡ UpgradeButtonText (TMP_Text)
-¦¦¦¡¦¡ ItemNameText (TMP_Text)
-```
+1. `UI_Base`ë¥¼ ìƒì†í•œ í´ë˜ìŠ¤ ìƒì„±
+2. í”„ë¦¬íŒ¹ ìƒì„± (ì´ë¦„ = í´ë˜ìŠ¤ëª…)
+3. `ShowUI<T>()`ë¡œ ìƒì„±
+4. `SetParent()`ë¡œ ë¶€ëª¨ ì„¤ì •
 
 ---
 
-## »õ UI Ãß°¡ °¡ÀÌµå
+## ë°”ì¸ë”© ê·œì¹™
 
-### Scene UI Ãß°¡
-
-1. `UI_Scene`À» »ó¼ÓÇÑ Å¬·¡½º »ı¼º
-2. ÇÁ¸®ÆÕ »ı¼º (ÀÌ¸§ = Å¬·¡½º¸í)
-3. Scene¿¡¼­ `ShowSceneUI<T>()` È£Ãâ
-
-### Popup UI Ãß°¡
-
-1. `UI_Popup`À» »ó¼ÓÇÑ Å¬·¡½º »ı¼º
-2. ÇÁ¸®ÆÕ »ı¼º (Canvas ÇÊ¼ö, ÀÌ¸§ = Å¬·¡½º¸í)
-3. `ShowPopupUI<T>()` È£Ãâ
-4. CloseButton¿¡ `ClosePopupUI()` ¿¬°á
-
-### Sub Item UI Ãß°¡
-
-1. `UI_Base`¸¦ »ó¼ÓÇÑ Å¬·¡½º »ı¼º
-2. ÇÁ¸®ÆÕ »ı¼º (ÀÌ¸§ = Å¬·¡½º¸í)
-3. `ShowUI<T>()`·Î »ı¼º
-4. `SetParent()`·Î ºÎ¸ğ ¼³Á¤
-
----
-
-## ¹ÙÀÎµù ±ÔÄ¢
-
-| enum ÀÌ¸§ | ÇÁ¸®ÆÕ ³» ¿ÀºêÁ§Æ® ÀÌ¸§ | ÀÏÄ¡ ¿©ºÎ |
+| enum ì´ë¦„ | í”„ë¦¬íŒ¹ ë‚´ ì˜¤ë¸Œì íŠ¸ ì´ë¦„ | ì¼ì¹˜ ì—¬ë¶€ |
 |-----------|------------------------|----------|
-| `InfoButton` | `InfoButton` | ? |
-| `InfoButton` | `infoButton` | ? (´ë¼Ò¹®ÀÚ ±¸ºĞ) |
-| `InfoButton` | `Info_Button` | ? |
+| `InfoButton` | `InfoButton` | O |
+| `InfoButton` | `infoButton` | X (ëŒ€ì†Œë¬¸ì êµ¬ë¶„) |
+| `InfoButton` | `Info_Button` | X |
 
-**ÇÁ¸®ÆÕÀÇ ÀÚ½Ä ¿ÀºêÁ§Æ® ÀÌ¸§°ú enum °ªÀÌ Á¤È®È÷ ÀÏÄ¡ÇØ¾ß ÇÕ´Ï´Ù!**
+í”„ë¦¬íŒ¹ì˜ ìì‹ ì˜¤ë¸Œì íŠ¸ ì´ë¦„ê³¼ enum ê°’ì´ ì •í™•íˆ ì¼ì¹˜í•´ì•¼ í•©ë‹ˆë‹¤.

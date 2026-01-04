@@ -1,10 +1,10 @@
-using System.Collections;
+ï»¿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class UIManager : Singleton<UIManager>
 {
-    // UI °ü¸®¿ë ÃÖ»óÀ§ GameObject
+    // UI ê³„ì¸µì˜ ìµœìƒìœ„ GameObject
     Transform _root;
     Transform Root
     {
@@ -18,7 +18,7 @@ public class UIManager : Singleton<UIManager>
     }
 
     #region Scene UI
-    // Scene UI´Â 1°³¸¸ Á¸Àç
+    // Scene UIëŠ” 1ê°œë§Œ ì¡´ì¬
     private UI_Scene _sceneUI;
     public UI_Scene SceneUI
     {
@@ -31,23 +31,23 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-    // È­¸é¿¡ UI¸¦ ¶ç¿ì´Â ÇÔ¼ö
+    // í™”ë©´ì— UIë¥¼ ë„ìš°ëŠ” í•¨ìˆ˜
     public T ShowSceneUI<T>(string name = null) where T : UI_Scene
     {
         if (_sceneUI != null)
-            return _sceneUI as T; // ÀÌ¹Ì Á¸ÀçÇÏ¸é Ä³½ºÆÃ ÈÄ ¹İÈ¯
+            return _sceneUI as T; // ì´ë¯¸ ì¡´ì¬í•˜ë©´ ìºìŠ¤íŒ… í›„ ë°˜í™˜
 
         if (string.IsNullOrEmpty(name))
-            name = typeof(T).Name; // ÀÌ¸§ÀÌ ¾øÀ¸¸é Å¸ÀÔ ÀÌ¸§À¸·Î ¼³Á¤
+            name = typeof(T).Name; // ì´ë¦„ì´ ì—†ìœ¼ë©´ íƒ€ì… ì´ë¦„ìœ¼ë¡œ ì‚¬ìš©
 
-        T sceneUI = FindFirstObjectByType<T>(); // ¾À¿¡¼­ ÇØ´ç Å¸ÀÔÀÇ UI¸¦ Ã£À½ 
+        T sceneUI = FindFirstObjectByType<T>(); // ì”¬ì—ì„œ í•´ë‹¹ íƒ€ì…ì˜ UIë¥¼ ì°¾ê¸° 
         if (sceneUI == null)
         {
             GameObject go = ResourceManager.Instance.Instantiate(name);
             sceneUI = Utils.GetOrAddComponent<T>(go);
         }
 
-        sceneUI.transform.SetParent(Root); // »õUI -> @UI_Root
+        sceneUI.transform.SetParent(Root); // ì”¬UI -> @UI_Root
 
         _sceneUI = sceneUI;
 
@@ -72,18 +72,18 @@ public class UIManager : Singleton<UIManager>
         }
     }
 
-    // ÇÑ¹ø ³ëÃâÇÑ ÆË¾÷Àº ¸Ş¸ğ¸®¿¡ Dictionary·Î º¸°ü
+    // í•œë²ˆ ìƒì„±ëœ íŒì—…ì€ ë©”ëª¨ë¦¬ì— Dictionaryë¡œ ì €ì¥
     private int _popupOrder = 100;
     private Stack<UI_Popup> _popupStack = new Stack<UI_Popup>();
     private Dictionary<string, UI_Popup> _popups = new Dictionary<string, UI_Popup>();
 
     public T ShowPopupUI<T>(string name = null) where T : UI_Popup
     {
-        // ¸Ş¸ğ¸®¿¡ Ä³½ÌµÈ ÆË¾÷ Ã¼Å©
+        // ë©”ëª¨ë¦¬ì— ìºì‹œëœ íŒì—… ì²´í¬
         if (string.IsNullOrEmpty(name))
             name = typeof(T).Name;
 
-        // ¸Ş¸ğ¸®¿¡ ¾øÀ¸¸é »ı¼º ÈÄ Ä³½Ì
+        // ë©”ëª¨ë¦¬ì— ì—†ìœ¼ë©´ ìƒì„± í›„ ìºì‹±
         if (_popups.TryGetValue(name, out UI_Popup popup) == false)
         {
             GameObject go = ResourceManager.Instance.Instantiate(name);
@@ -91,15 +91,15 @@ public class UIManager : Singleton<UIManager>
             _popups[name] = popup;
         }
 
-        // ÆË¾÷ ½ºÅÃ¿¡ Ãß°¡
+        // íŒì—… ìŠ¤íƒì— ì¶”ê°€
         _popupStack.Push(popup);
 
-        // Root¿¡ Ãß°¡ & È°¼ºÈ­ & sorting order ¼³Á¤
+        // Rootì— ì¶”ê°€ & í™œì„±í™” & sorting order ì¦ê°€
         popup.transform.SetParent(PopupRoot);
         popup.gameObject.SetActive(true);
         _popupOrder++;
 
-        // CanvasÀÇ sorting order ¼³Á¤
+        // Canvasì˜ sorting order ì„¤ì •
         popup.GetComponent<Canvas>().sortingOrder = _popupOrder;
 
         return popup as T;
@@ -110,7 +110,7 @@ public class UIManager : Singleton<UIManager>
         if (_popupStack.Count == 0)
             return null;
 
-        return _popupStack.Peek() as T; // Peek()´Â ½ºÅÃÀÇ ÃÖ»ó´Ü ¿ä¼Ò¸¦ ¹İÈ¯
+        return _popupStack.Peek() as T; // Peek()ì€ ìŠ¤íƒì˜ ìµœìƒìœ„ ìš”ì†Œë¥¼ ë°˜í™˜
     }
 
     public void ClosePopupUI()
@@ -131,7 +131,7 @@ public class UIManager : Singleton<UIManager>
 
     #endregion
 
-    // ¹İÈ¯Çü TÀÎ UI Ç¥½Ã ÇÔ¼ö
+    // ë°˜í™˜í˜• Tì˜ UI í‘œì‹œ í•¨ìˆ˜
     public T ShowUI<T>(string name = null) where T : UI_Base
     {
         if (string.IsNullOrEmpty(name))
@@ -145,9 +145,9 @@ public class UIManager : Singleton<UIManager>
     public void Clear()
     {
         CloseAllPopupUI();
-        _popups.Clear(); // ¸Ş¸ğ¸® Ä³½ÌµÈ ÆË¾÷µé ¸ğµÎ Á¦°Å
+        _popups.Clear(); // ë©”ëª¨ë¦¬ ìºì‹œëœ íŒì—…ì„ ëª¨ë‘ ì‚­ì œ
 
-        Root.DestroyChildren(); // @UI_RootÀÇ ¸ğµç ÀÚ½Äµé Á¦°Å
+        Root.DestroyChildren(); // @UI_Rootì˜ ëª¨ë“  ìì‹ë“¤ ì‚­ì œ
 
         _sceneUI = null;
     }

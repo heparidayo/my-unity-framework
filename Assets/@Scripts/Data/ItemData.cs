@@ -1,4 +1,4 @@
-using System;
+ï»¿using System;
 using UnityEngine;
 using System.Collections.Generic;
 
@@ -20,7 +20,7 @@ public class ItemDataLoader : IDataLoader<int, ItemData>
 
     public Dictionary<int, ItemData> MakeDict()
     {
-        // items¸¦ ÇÏ³ª¾¿ ¼øÈ¸ÇÏ¸é¼­ Dictionary·Î º¯È¯
+        // itemsï¿½ï¿½ ï¿½Ï³ï¿½ï¿½ï¿½ ï¿½ï¿½È¸ï¿½Ï¸é¼­ Dictionaryï¿½ï¿½ ï¿½ï¿½È¯
         Dictionary<int, ItemData> dict = new Dictionary<int, ItemData>();
         foreach (ItemData item in items)
             dict.Add(item.TemplateID, item);
@@ -30,8 +30,8 @@ public class ItemDataLoader : IDataLoader<int, ItemData>
 
     public bool Validate()
     {
-        // °ËÁõ ·ÎÁ÷ ±¸Çö
-        // ex: ÂüÁ¶ÇÏ´Â ÇÁ¸®ÆÕÀÌ ¾ø´Ù¸é? - ºôµå ´Ü°è¿¡¼­ ¿¡·¯¸¦ ´øÁ®¼­ Àâ¾ÆÁÜ
+        // ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½
+        // ex: ï¿½ï¿½ï¿½ï¿½ï¿½Ï´ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½Ù¸ï¿½? - ï¿½ï¿½ï¿½ ï¿½Ü°è¿¡ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½
         return true;
         // throw new NotImplementedException();
     }

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class LoadingScene : BaseSecne
@@ -20,7 +20,7 @@ public class LoadingScene : BaseSecne
     void OnComplete()
     {
         Debug.Log("Loading Complete!");
-        DataManager.Instance.LoadData(); // ¸®·Î½º ¸Å´ÏÀú°¡ ¼öÇàÀÌ ¿Ï·áµÈ ÈÄ µ¥ÀÌÅÍ ¸Å´ÏÀúÀÇ µ¥ÀÌÅÍ¸¦ ·Îµå
+        DataManager.Instance.LoadData(); // ï¿½ï¿½ï¿½Î½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Ï·ï¿½ï¿½ ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½Å´ï¿½ï¿½ï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½Í¸ï¿½ ï¿½Îµï¿½
         SceneManager.Instance.LoadScene(Define.EScene.DevScene);
     }
 }

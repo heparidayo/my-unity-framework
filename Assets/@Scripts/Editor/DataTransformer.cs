@@ -13,7 +13,10 @@ public class DataTransformer : EditorWindow
     [MenuItem("Tools/ParseExcel %#K")] // Ctrl/Cmd + Shift + K
     public static void ParseExcelDataToJson()
     {
+        // 각 데이터 타입별로 CSV -> JSON 변환 호출
+        // 사용법: ParseExcelDataToJson<LoaderType, DataType>("FilenameWithoutExtension");
         ParseExcelDataToJson<ItemDataLoader, ItemData>("Item");
+        ParseExcelDataToJson<TextDataLoader, TextData>("Text");
 
         Debug.Log("CSV to JSON 변환 완료!");
     }
