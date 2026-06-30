@@ -1,7 +1,7 @@
 # My Unity Framework
 
 Unity 프로젝트를 위한 경량 프레임워크입니다.  
-Scene, Resource, Data, UI, Event, Object, Pool, Sound, Localization, Save를 관리하는 핵심 시스템을 제공합니다.
+Scene, Resource, Data, UI, Event, Object, Pool, Sound, Localization, Save, Camera, Presentation을 관리하는 핵심 시스템을 제공합니다.
 
 > **Unity Version**: 6000.3.2f1  
 > **Target**: .NET Standard 2.1
@@ -27,6 +27,14 @@ Scene, Resource, Data, UI, Event, Object, Pool, Sound, Localization, Save를 관
 | [Sound](./Sound.md) | 2D/3D 사운드 관리 |
 | [Localization](./Localization.md) | 다국어 지원 시스템 |
 | [Save](./Save.md) | 게임 데이터 저장/로드 |
+| [Camera](./Camera.md) | 3인칭 카메라 및 타깃 추적 |
+| [Presentation](./Presentation.md) | 저폴리 시각 스타일 기본값 |
+
+### AI Agent
+| 문서 | 설명 |
+|------|------|
+| [AI-Agent-Guide](./AI-Agent-Guide.md) | Claude Code 같은 에이전트용 작업 지침 |
+| [StarterGuide](./StarterGuide.md) | 프레임워크 시작/프롬프트 사용 가이드 |
 
 ---
 
@@ -40,6 +48,9 @@ Assets/
 |   +-- Config/                     # ScriptableObject 설정
 |   |   +-- GameConfig.cs
 |   |   +-- LocalizationConfig.cs
+|   |   +-- PresentationConfig.cs
+|   +-- Camera/                     # 카메라 컨트롤러
+|   |   +-- ThirdPersonCameraController.cs
 |   +-- Controllers/                # 게임 오브젝트 컨트롤러
 |   |   +-- ObjectBase.cs
 |   |   +-- Creature/
@@ -58,6 +69,8 @@ Assets/
 |   |   +-- SceneManager.cs
 |   |   +-- ResourceManager.cs
 |   |   +-- DataManager.cs
+|   |   +-- CameraManager.cs
+|   |   +-- PresentationManager.cs
 |   |   +-- UIManager.cs
 |   |   +-- EventManager.cs
 |   |   +-- ObjectManager.cs
@@ -210,6 +223,8 @@ public static class Define
 - [x] Sound Manager (2D/3D 사운드)
 - [x] Localization Manager (다국어 + 폰트)
 - [x] Save Manager (JSON 직렬화 + 자동저장)
+- [x] Camera Manager (3인칭 카메라)
+- [x] Presentation Manager (시각 통일 기본값)
 - [ ] Ads Manager
 
 ---
